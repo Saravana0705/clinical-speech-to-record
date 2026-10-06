@@ -79,6 +79,7 @@ for role in ("doctor", "patient"):
             "text": label,
             "contains_unsure_tag": "<UNSURE>" in label,
             "contains_unintelligible_tag": "<UNIN/>" in label,
+            "contains_inaudible_speech_tag": "<INAUDIBLE_SPEECH/>" in label,
             "source_interval_index": index,
             "source_path": transcript_path.relative_to(ROOT).as_posix(),
         })
