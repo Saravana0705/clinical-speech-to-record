@@ -21,6 +21,11 @@ parser = argparse.ArgumentParser(
     description="Run separate-speaker ASR on a configured pilot case."
 )
 parser.add_argument("--case-id", default="day1_consultation08")
+parser.add_argument(
+    "--word-timestamps",
+    action="store_true",
+    help="Save estimated timestamps for individual words.",
+)
 args = parser.parse_args()
 case_id = args.case_id
 
@@ -28,7 +33,13 @@ split = json.loads(SPLIT_PATH.read_text(encoding="utf-8"))
 if case_id not in split["pilot"]:
     raise ValueError("Only configured pilot cases are allowed.")
 
-output_dir = ROOT / "results/asr/small_en_cpu_int8_v1" / case_id
+experiment_id = (
+    "small_en_cpu_int8_words_v2"
+    if args.word_timestamps
+    else "small_en_cpu_int8_v1"
+)
+output_dir = ROOT / "results/asr" / experiment_id / case_id
+
 if output_dir.exists():
     raise SystemExit(
         f"Output directory already exists: {output_dir}\n"
@@ -96,7 +107,7 @@ settings = {
     "vad_filter": True,
     "vad_parameters": {"min_silence_duration_ms": 500},
     "condition_on_previous_text": True,
-    "word_timestamps": False,
+    "word_timestamps": args.word_timestamps,
     "initial_prompt": None,
 }
 
@@ -122,6 +133,15 @@ for role in ("doctor", "patient"):
             "text": segment.text,
             "avg_logprob": segment.avg_logprob,
             "no_speech_prob": segment.no_speech_prob,
+            "words": [
+                {
+                    "start_seconds": word.start,
+                    "end_seconds": word.end,
+                    "text": word.word,
+                    "probability": word.probability,
+                }
+                for word in (segment.words or [])
+            ],
         })
 
     elapsed = time.perf_counter() - started
@@ -161,6 +181,40 @@ working_tree = subprocess.check_output(
     ["git", "-C", str(ROOT), "status", "--porcelain"], text=True
 ).strip()
 
+if args.word_timestamps:
+    word_timeline = []
+
+    for segment in all_segments:
+        for index, word in enumerate(segment["words"], start=1):
+            word_timeline.append({
+                "word_id": f"{segment['segment_id']}_word_{index:04d}",
+                "segment_id": segment["segment_id"],
+                "speaker": segment["speaker"],
+                **word,
+            })
+
+    word_timeline.sort(key=lambda item: (
+        item["start_seconds"],
+        item["end_seconds"],
+        item["speaker"],
+        item["word_id"],
+    ))
+
+    (output_dir / "asr_words.json").write_text(
+        json.dumps(word_timeline, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (output_dir / "asr_words.txt").write_text(
+        "\n".join(
+            f"[{word['start_seconds']:.3f}-{word['end_seconds']:.3f}] "
+            f"{word['speaker'].upper()}: {word['text']}"
+            for word in word_timeline
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"Words saved: {len(word_timeline)}", flush=True)
+
 record = {
     "case_id": case_id,
     "condition": "asr_separate_speakers",
@@ -186,6 +240,7 @@ record = {
     "model_load_seconds": load_seconds,
     "roles": role_results,
     "segments": all_segments,
+    "experiment_id": experiment_id,
 }
 
 (output_dir / "asr_transcript.json").write_text(
