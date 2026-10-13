@@ -1,4 +1,5 @@
 anyio==4.15.1
+attrs==26.1.0
 av==18.1.0
 certifi==2026.7.22
 click==8.5.0
@@ -15,6 +16,8 @@ httpx==0.28.1
 huggingface_hub==1.33.0
 idna==3.20
 jiwer==4.0.0
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
 numpy==2.4.6
 onnxruntime==1.30.0
 packaging==26.3
@@ -22,6 +25,8 @@ praatio==6.2.2
 protobuf==7.36.2
 PyYAML==6.0.3
 RapidFuzz==3.14.6
+referencing==0.37.0
+rpds-py==2026.9.1
 tokenizers==0.23.2
 tqdm==4.70.1
 typing_extensions==4.16.0
