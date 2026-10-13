@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "http://127.0.0.1:11434"
 MODEL_NAME = "qwen2.5:3b"
 MODEL_CONFIG = ROOT / "configs/soap_qwen3b_model_v1.json"
-SCHEMA_PATH = ROOT / "configs/soap_schema_v1.json"
-PROMPT_PATH = ROOT / "prompts/soap_system_v1.txt"
+SCHEMA_PATH = ROOT / "configs/soap_schema_v2.json"
+PROMPT_PATH = ROOT / "prompts/soap_system_v2.txt"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--prepare-model", action="store_true")
@@ -123,16 +123,10 @@ validator = Draft202012Validator(schema)
 system_prompt = PROMPT_PATH.read_text(encoding="utf-8")
 
 # Supply conversation content, without source metadata or reference notes.
-conversation = [
-    {
-        "unit_id": unit["unit_id"],
-        "speaker": unit["speaker"],
-        "start_seconds": unit["start_seconds"],
-        "end_seconds": unit["end_seconds"],
-        "text": unit["text"],
-    }
+conversation = "\n".join(
+    f"[{unit['unit_id']}] {unit['speaker'].upper()}: {unit['text']}"
     for unit in units
-]
+)
 
 options = {
     "temperature": 0,
@@ -158,7 +152,7 @@ payload = {
             "role": "user",
             "content": (
                 "Create the SOAP output from these transcript units:\n"
-                + json.dumps(conversation, ensure_ascii=False)
+                + conversation
             ),
         },
     ],
@@ -169,7 +163,7 @@ payload = {
 }
 
 output = (
-    ROOT / "results/soap/qwen3b_v1"
+    ROOT / "results/soap/qwen3b_v2"
     / args.case_id / args.condition
 )
 if output.exists():
