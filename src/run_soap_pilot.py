@@ -16,7 +16,7 @@ BASE_URL = "http://127.0.0.1:11434"
 MODEL_NAME = "qwen2.5:3b"
 MODEL_CONFIG = ROOT / "configs/soap_qwen3b_model_v1.json"
 SCHEMA_PATH = ROOT / "configs/soap_schema_v2.json"
-PROMPT_PATH = ROOT / "prompts/soap_system_v2.txt"
+PROMPT_PATH = ROOT / "prompts/soap_system_v3.txt"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--prepare-model", action="store_true")
@@ -163,7 +163,7 @@ payload = {
 }
 
 output = (
-    ROOT / "results/soap/qwen3b_v2"
+    ROOT / "results/soap/qwen3b_v3"
     / args.case_id / args.condition
 )
 if output.exists():
