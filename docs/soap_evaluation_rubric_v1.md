@@ -1,7 +1,7 @@
 # SOAP evaluation rubric v1
 
 Date: 17 October 2026  
-Last updated: 18 October 2026
+Last updated: 23 October 2026
 Project: Clinical speech to structured medical records  
 Status: Pilot working protocol; researcher verification pending
 
@@ -103,16 +103,56 @@ Do not infer a causal ASR effect merely because the two notes differ. Generation
 
 ## Review record and reporting
 
-Record condition, item ID, input support, citation support, error categories, explanation/evidence, and researcher decision/notes. Researcher decisions: Pending / Agree / Disagree / Uncertain. Add source-recoverability and capture columns to the separate omissions table.
+Record the version, condition, item ID, generated statement, generated evidence IDs, draft support labels, error categories, explanation, researcher decision and verified transcript IDs.
 
-Before reporting results:
+Researcher decisions are Pending, Agree, Disagree and Uncertain. These describe verification status and are separate from the statement-level support labels.
 
-1. Verify item inventory against each saved candidate; the discussion reports 17 reference and 21 ASR items. The workbook's 16 reference-correction rows are not a full inventory.
-2. Check each draft judgment against the corresponding input transcript and record the researcher’s decision, including any disagreements or unresolved cases.
-3. Summarise support and citation labels as separate counts, with each condition's total reviewed items as denominator.
-4. Report uncertain judgments explicitly. Error categories overlap, so category totals may exceed the item count.
-5. Report omissions separately and identify the targeted list and source recoverability.
-6. Keep technical validation separate from content review. Avoid a single overall accuracy percentage from these pilot judgments.
+### Researcher decisions and final fields
+
+- **Pending:** The row has not been checked.
+- **Agree:** The researcher has checked and accepts the complete draft judgment. Blank final fields inherit the corresponding draft values. No additional explanation is required when the existing explanation fully matches the researcher's judgment.
+- **Disagree:** At least one part of the draft judgment changes. Enter the complete revised final support, citation and error-category values, and explain the changes.
+- **Uncertain:** The researcher cannot resolve the judgment confidently. Explain the unresolved issue and record the available evidence.
+
+Blank draft labels cannot be inherited. Enter the missing final judgments after reviewing the source.
+
+Record the transcript IDs personally checked for every reviewed row. Preserve the draft judgments when making corrections so that changes remain traceable.
+
+### Distinguishing No from Uncertain
+
+Use **No** when the input does not establish the claim or contradicts it. A clinician question without a supporting answer does not establish a fact or denial.
+
+Use **Uncertain** when ambiguous wording, unclear speaker attribution or an unclear answer prevents a confident judgment.
+
+Uncertainty expressed appropriately in a generated statement does not automatically require an Uncertain support label. Assess whether the input supports the statement as written.
+
+For statements containing several claims, use **Partial** when some claims are supported and others are unsupported, contradicted or unresolved. Explain the affected details.
+
+### Omission records
+
+Record input recoverability separately from note capture.
+
+Recoverability is assessed against the transcript supplied to that condition. Corresponding V2 and V3 runs with identical inputs should receive the same recoverability judgment for the same information target. Any revision to that judgment should be applied consistently.
+
+Capture is assessed across the generated note. Information appearing in the transcript does not establish that it was captured in the note.
+
+Possible lactose intolerance may be recoverable as an uncertain history even when a confirmed diagnosis is not recoverable. Likewise, medication ambiguity may be identifiable even when the medication name cannot be resolved.
+
+For omission rows, blank final fields inherit the draft values only when the researcher agrees and those draft values are populated.
+
+### Before reporting results
+
+1. Confirm the item inventory against each saved candidate.
+2. Check the review judgments against the corresponding input transcripts and record researcher decisions.
+3. Resolve inconsistent labels for equivalent statements or explain why their contexts justify different judgments.
+4. Count input support and citation support separately using each run's reviewed item total as its denominator.
+5. Report Uncertain labels explicitly. Error categories overlap, so category totals may exceed the number of items.
+6. Report targeted omissions separately, including the checklist scope and input recoverability.
+7. Keep technical validation separate from content review.
+8. Describe differences in model, prompt, schema, generation settings, inputs and runtime versions.
+9. Do not derive a single overall clinical accuracy score from these exploratory pilot judgments.
+
+If unresolved judgments remain, label the results provisional and identify the affected items.
 
 ## Applying this version
 
@@ -121,3 +161,9 @@ Save this working protocol in the project as docs/soap_evaluation_rubric_v1.md. 
 Next experiment decision: use the verified review to select one targeted improvement. Document the hypothesis and change before running it. Use the same model, prompt, schema and generation settings for both conditions, with each condition receiving its corresponding reference or ASR transcript. Preserve the V2 baseline outputs for comparison. Further pilot revisions may be needed before freezing the benchmark design.
 
 Source: the project conversation supplied in this chat, including the paired V2 review, review corrections and omissions discussion. No original experiment files were re-opened to produce this protocol.
+
+
+## Change history
+
+### 23 October 2026
+Clarified inheritance of draft values for Agree rows, requirements for revised judgments, and the distinction between No and Uncertain. Added rules for consistent omission recoverability across identical inputs and separate reporting of recoverability and note capture.
