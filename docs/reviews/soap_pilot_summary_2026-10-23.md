@@ -2,7 +2,7 @@
 
 Date: 23 October 2026  
 Consultation: day1_consultation08  
-Status: Researcher review recorded; final consistency checks pending.
+Status: Researcher review recorded; final consistency checks completed.
 
 ## Scope and run configuration
 
