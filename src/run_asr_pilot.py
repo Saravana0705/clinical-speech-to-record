@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import time
 import wave
@@ -26,7 +27,14 @@ parser.add_argument(
     action="store_true",
     help="Save estimated timestamps for individual words.",
 )
+parser.add_argument(
+    "--run-id",
+    help="Optional suffix for a separate run directory, for example smoke_20261110_01.",
+)
 args = parser.parse_args()
+if args.run_id is not None and not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,47}", args.run_id):
+    parser.error("--run-id must be 1–48 lowercase letters, digits, underscores or hyphens "
+                 "and start with a letter or digit.")
 case_id = args.case_id
 
 split = json.loads(SPLIT_PATH.read_text(encoding="utf-8"))
@@ -38,6 +46,8 @@ experiment_id = (
     if args.word_timestamps
     else "small_en_cpu_int8_v1"
 )
+if args.run_id:
+    experiment_id = f"{experiment_id}_{args.run_id}"
 output_dir = ROOT / "results/asr" / experiment_id / case_id
 
 if output_dir.exists():

@@ -1,10 +1,21 @@
 from pathlib import Path
+import argparse
 import hashlib
 import json
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_ID = "day1_consultation08"
+parser = argparse.ArgumentParser(description="Prepare reference and ASR SOAP inputs.")
+parser.add_argument("--case-id", default="day1_consultation08")
+parser.add_argument("--asr-experiment-id", default="small_en_cpu_int8_words_v2")
+parser.add_argument("--run-id", help="Suffix for a separate SOAP input directory.")
+args = parser.parse_args()
+if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,127}", args.asr_experiment_id):
+    parser.error("Invalid --asr-experiment-id. Use lowercase letters, digits, _ or -.")
+if args.run_id is not None and not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,47}", args.run_id):
+    parser.error("Invalid --run-id. Use 1–48 lowercase letters, digits, _ or -.")
+CASE_ID = args.case_id
 GAP_SECONDS = 1.5
 
 SPLIT_PATH = ROOT / "configs/primock57_split_v1.json"
@@ -13,10 +24,13 @@ REFERENCE_PATH = (
     / f"{CASE_ID}_reference_transcript.json"
 )
 ASR_PATH = (
-    ROOT / "results/asr/small_en_cpu_int8_words_v2"
+    ROOT / "results/asr" / args.asr_experiment_id
     / CASE_ID / "asr_transcript.json"
 )
-OUTPUT = ROOT / "data/processed/soap_inputs_v1" / CASE_ID
+input_experiment = "soap_inputs_v1"
+if args.run_id:
+    input_experiment = f"{input_experiment}_{args.run_id}"
+OUTPUT = ROOT / "data/processed" / input_experiment / CASE_ID
 
 if OUTPUT.exists():
     raise SystemExit(f"Preserve existing inputs before rerunning: {OUTPUT}")
@@ -111,6 +125,9 @@ for condition, source_path, units in (
         "condition": condition,
         "dataset_commit": split["dataset_commit"],
         "preparation_project_commit": commit,
+        "preparation_script_sha256": hashlib.sha256(
+            Path(__file__).read_bytes()
+        ).hexdigest(),
         "source_path": source_path.relative_to(ROOT).as_posix(),
         "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
         "grouping": (

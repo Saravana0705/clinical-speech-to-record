@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import time
 import urllib.request
@@ -22,7 +23,10 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--prepare-model", action="store_true")
 parser.add_argument("--condition", choices=("reference", "asr"))
 parser.add_argument("--case-id", default="day1_consultation08")
+parser.add_argument("--run-id", help="Suffix for separate SOAP input and output directories.")
 args = parser.parse_args()
+if args.run_id is not None and not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,47}", args.run_id):
+    parser.error("Invalid --run-id. Use 1–48 lowercase letters, digits, _ or -.")
 
 # Connect directly to the local server, without a proxy.
 opener = urllib.request.build_opener(
@@ -99,8 +103,11 @@ split = json.loads(
 if args.case_id not in split["pilot"]:
     raise ValueError("Only configured pilot cases are allowed")
 
+input_experiment = "soap_inputs_v1"
+if args.run_id:
+    input_experiment = f"{input_experiment}_{args.run_id}"
 input_path = (
-    ROOT / "data/processed/soap_inputs_v1" / args.case_id
+    ROOT / "data/processed" / input_experiment / args.case_id
     / f"{args.condition}_input.json"
 )
 bundle = json.loads(input_path.read_text(encoding="utf-8"))
@@ -162,10 +169,10 @@ payload = {
     "keep_alive": 0,
 }
 
-output = (
-    ROOT / "results/soap/qwen3b_v3"
-    / args.case_id / args.condition
-)
+soap_experiment = "qwen3b_v3"
+if args.run_id:
+    soap_experiment = f"{soap_experiment}_{args.run_id}"
+output = ROOT / "results/soap" / soap_experiment / args.case_id / args.condition
 if output.exists():
     raise SystemExit(f"Preserve existing run before rerunning: {output}")
 
@@ -249,6 +256,8 @@ metadata = {
     "project_commit": commit,
     "runner_sha256": sha256(Path(__file__)),
     "input_sha256": sha256(input_path),
+    "input_path": input_path.relative_to(ROOT).as_posix(),
+    "input_source_sha256": bundle["source_sha256"],
     "prompt_sha256": sha256(PROMPT_PATH),
     "schema_sha256": sha256(SCHEMA_PATH),
     "model": identity,
