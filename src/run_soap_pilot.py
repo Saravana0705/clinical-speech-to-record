@@ -17,14 +17,16 @@ BASE_URL = "http://127.0.0.1:11434"
 MODEL_NAME = "qwen2.5:3b"
 MODEL_CONFIG = ROOT / "configs/soap_qwen3b_model_v1.json"
 SCHEMA_PATH = ROOT / "configs/soap_schema_v2.json"
-PROMPT_PATH = ROOT / "prompts/soap_system_v3.txt"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--prepare-model", action="store_true")
+parser.add_argument("--prompt-version", choices=("v3", "v4"), default="v3",
+                    help="Prompt version; default v3 preserves existing behaviour.")
 parser.add_argument("--condition", choices=("reference", "asr"))
 parser.add_argument("--case-id", default="day1_consultation08")
 parser.add_argument("--run-id", help="Suffix for separate SOAP input and output directories.")
 args = parser.parse_args()
+PROMPT_PATH = ROOT / "prompts" / f"soap_system_{args.prompt_version}.txt"
 if args.run_id is not None and not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,47}", args.run_id):
     parser.error("Invalid --run-id. Use 1–48 lowercase letters, digits, _ or -.")
 
@@ -169,7 +171,7 @@ payload = {
     "keep_alive": 0,
 }
 
-soap_experiment = "qwen3b_v3"
+soap_experiment = f"qwen3b_{args.prompt_version}"
 if args.run_id:
     soap_experiment = f"{soap_experiment}_{args.run_id}"
 output = ROOT / "results/soap" / soap_experiment / args.case_id / args.condition
@@ -258,6 +260,8 @@ metadata = {
     "input_sha256": sha256(input_path),
     "input_path": input_path.relative_to(ROOT).as_posix(),
     "input_source_sha256": bundle["source_sha256"],
+    "prompt_version": args.prompt_version,
+    "prompt_path": PROMPT_PATH.relative_to(ROOT).as_posix(),
     "prompt_sha256": sha256(PROMPT_PATH),
     "schema_sha256": sha256(SCHEMA_PATH),
     "model": identity,
