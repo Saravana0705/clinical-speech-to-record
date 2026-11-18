@@ -20,7 +20,7 @@ parser = argparse.ArgumentParser(description="Controlled 3B/7B SOAP model compar
 parser.add_argument("--model-size", choices=("3b", "7b"), default="7b",
                     help="Model size to evaluate; default 7b. Each size has its own identity lock and output directory.")
 parser.add_argument("--prepare-model", action="store_true")
-parser.add_argument("--prompt-version", choices=("v3", "v4"), default="v3",
+parser.add_argument("--prompt-version", choices=("v3", "v4", "v5"), default="v3",
                     help="Prompt version; default v3 preserves existing behaviour.")
 parser.add_argument("--condition", choices=("reference", "asr"))
 parser.add_argument("--case-id", default="day1_consultation08")
