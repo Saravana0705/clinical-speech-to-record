@@ -1,0 +1,96 @@
+{
+  "resourceType": "Bundle",
+  "id": "10000000-0000-4000-8000-000000000004",
+  "identifier": {
+    "system": "https://example.org/synthetic-documents",
+    "value": "SYNTHETIC-DOCUMENT-001"
+  },
+  "type": "document",
+  "timestamp": "2000-01-01T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:10000000-0000-4000-8000-000000000001",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "10000000-0000-4000-8000-000000000001",
+        "status": "preliminary",
+        "type": {
+          "text": "SOAP research note"
+        },
+        "subject": {
+          "reference": "urn:uuid:10000000-0000-4000-8000-000000000002"
+        },
+        "date": "2000-01-01T12:00:00Z",
+        "author": [
+          {
+            "reference": "urn:uuid:10000000-0000-4000-8000-000000000003"
+          }
+        ],
+        "title": "SYNTHETIC SOAP research document example",
+        "section": [
+          {
+            "title": "Subjective",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC ONLY: the fictional patient reports a symptom. This is a software example.</p></div>"
+            }
+          },
+          {
+            "title": "Objective",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>No objective findings are supplied in this synthetic example.</p></div>"
+            }
+          },
+          {
+            "title": "Assessment",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>No diagnosis is asserted in this synthetic example.</p></div>"
+            }
+          },
+          {
+            "title": "Plan",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>No treatment or order is issued by this synthetic example.</p></div>"
+            }
+          },
+          {
+            "title": "Research review notes",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional content and author. No clinical attestation. No real consultation was exported.</p></div>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000000-0000-4000-8000-000000000002",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "10000000-0000-4000-8000-000000000002",
+        "identifier": [
+          {
+            "system": "https://example.org/synthetic-patients",
+            "value": "SYNTHETIC-PATIENT-001"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000000-0000-4000-8000-000000000003",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "10000000-0000-4000-8000-000000000003",
+        "identifier": [
+          {
+            "system": "https://example.org/synthetic-authors",
+            "value": "SYNTHETIC-AUTHOR-001"
+          }
+        ]
+      }
+    }
+  ]
+}
