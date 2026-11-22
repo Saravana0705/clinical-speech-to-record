@@ -1,0 +1,46 @@
+{
+  "format": "asr_critical_span_regression_v1",
+  "created_date": "2026-11-22",
+  "scope": "Three purposively selected development examples; not held-out evaluation",
+  "selection": "Selected after inspecting baseline errors; selection bias prevents generalisation claims",
+  "scoring_policy_unchanged": true,
+  "automatic_medication_repair_allowed": false,
+  "examples": [
+    {
+      "case_id": "day1_consultation07",
+      "speaker": "patient",
+      "source_interval_id": "day1_consultation07_patient_0083",
+      "start_seconds": 506.160389823955,
+      "end_seconds": 516.884858122001,
+      "reference_text": "You know, uh, you know I've, I've got a wee bit, a wee bit round the midriff, the spare tyre's, definitely there. Uh, and I've, I've got the uh, I've got the diabetes.",
+      "asr_words_by_reference_interval": "you know, I've got a wee bit, a wee bit around the midriff, the spare tires, definitely there, and I've got the,",
+      "reference_sha256": "08626390fe0bd76b743d86813aaf2e8cee015bf480d3626f90bc0219e5f8f906",
+      "asr_metadata_sha256": "82f51ece76ec8593e684369b1461367f403a970134d0c844bd7361009ad79cb4",
+      "evidence_status": "Transcript comparison verified; target phrase not audio-confirmed in this audit"
+    },
+    {
+      "case_id": "day5_consultation08",
+      "speaker": "patient",
+      "source_interval_id": "day5_consultation08_patient_0062",
+      "start_seconds": 247.716002978385,
+      "end_seconds": 253.709078031351,
+      "reference_text": "Um, I took salbutamol? Salbutamol? Yeah.",
+      "asr_words_by_reference_interval": "I took subatomic, subatomic, yeah.",
+      "reference_sha256": "d5d2a3f2ee61010b66c7e37bcaa614ed7035636792e720b7871c1ace9bf29250",
+      "asr_metadata_sha256": "a744f4da51cf684550076454fa7700bf9c49ed5d251590e3577b5a616e18b71e",
+      "evidence_status": "Transcript comparison verified; target phrase not audio-confirmed in this audit"
+    },
+    {
+      "case_id": "day3_consultation04",
+      "speaker": "doctor",
+      "source_interval_id": "day3_consultation04_doctor_0030",
+      "start_seconds": 145.499461018716,
+      "end_seconds": 147.52702735834,
+      "reference_text": "OK, no sputum, OK.",
+      "asr_words_by_reference_interval": "Okay, that's beautiful.",
+      "reference_sha256": "ed9f1a817549457457bf7de016d4aa143c90d08817b89bd55161be8ebdf2ee1c",
+      "asr_metadata_sha256": "5fb656ef586d484d9a62ec564c45fc9d6b1ad36b55dbca095b30d10a88e801ac",
+      "evidence_status": "Transcript comparison verified; target phrase not audio-confirmed in this audit"
+    }
+  ]
+}
