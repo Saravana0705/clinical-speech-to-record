@@ -1,0 +1,108 @@
+{
+  "resourceType": "Bundle",
+  "id": "10000000-0000-4000-8000-000000000005",
+  "identifier": {
+    "system": "urn:uuid:78dc8cc3-2638-448b-9185-132d36525b69",
+    "value": "SYNTHETIC-DOCUMENT-002"
+  },
+  "type": "document",
+  "timestamp": "2000-01-01T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:10000000-0000-4000-8000-000000000001",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "10000000-0000-4000-8000-000000000001",
+        "status": "preliminary",
+        "type": {
+          "text": "SOAP research note"
+        },
+        "subject": {
+          "reference": "urn:uuid:10000000-0000-4000-8000-000000000002"
+        },
+        "date": "2000-01-01T12:00:00Z",
+        "author": [
+          {
+            "reference": "urn:uuid:10000000-0000-4000-8000-000000000003"
+          }
+        ],
+        "title": "SYNTHETIC SOAP research document example",
+        "section": [
+          {
+            "title": "Subjective",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC ONLY: the fictional patient reports a symptom. This is a software example.</p></div>"
+            }
+          },
+          {
+            "title": "Objective",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>No objective findings are supplied in this synthetic example.</p></div>"
+            }
+          },
+          {
+            "title": "Assessment",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>No diagnosis is asserted in this synthetic example.</p></div>"
+            }
+          },
+          {
+            "title": "Plan",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>No treatment or order is issued by this synthetic example.</p></div>"
+            }
+          },
+          {
+            "title": "Research review notes",
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional content and author. No clinical attestation. No real consultation was exported.</p></div>"
+            }
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC SOAP research document example. Preliminary SOAP research note dated 2000-01-01T12:00:00Z. Subject: fictional patient SYNTHETIC-PATIENT-001. Author: fictional practitioner SYNTHETIC-AUTHOR-001. No clinical attestation.</p><p>Subjective: SYNTHETIC ONLY: the fictional patient reports a symptom. This is a software example.</p><p>Objective: No objective findings are supplied in this synthetic example.</p><p>Assessment: No diagnosis is asserted in this synthetic example.</p><p>Plan: No treatment or order is issued by this synthetic example.</p><p>Research review notes: Fictional content and author. No clinical attestation. No real consultation was exported.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000000-0000-4000-8000-000000000002",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "10000000-0000-4000-8000-000000000002",
+        "identifier": [
+          {
+            "system": "urn:uuid:e7292536-c28a-40c9-9f08-f9f8eb5dd907",
+            "value": "SYNTHETIC-PATIENT-001"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC ONLY. Fictional patient identifier SYNTHETIC-PATIENT-001. No real person or verified demographic data are represented.</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000000-0000-4000-8000-000000000003",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "10000000-0000-4000-8000-000000000003",
+        "identifier": [
+          {
+            "system": "urn:uuid:afdf60cf-f5d3-4d1e-91ce-15b5d7072862",
+            "value": "SYNTHETIC-AUTHOR-001"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC ONLY. Fictional author identifier SYNTHETIC-AUTHOR-001. No real clinician or clinical attestation is represented.</p></div>"
+        }
+      }
+    }
+  ]
+}
