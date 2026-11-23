@@ -1,0 +1,334 @@
+{
+  "format": "soap_focused_review_decisions_v1",
+  "case_id": "day3_consultation04",
+  "scope": "8 purposively selected item judgments and 4 omission checks; not a full-note or full-development score",
+  "hashes": {
+    "reference": {
+      "input_sha256": "6d645d34ceb39bb776fd241b3ed80d1174c818fbc0bce911e4ab6fc3b7b5bb25",
+      "candidate_sha256": "da2e48c1ae7f4f5de3700c00ff72ccff946ad05cf544ccb044c2830f2eceb09e"
+    },
+    "asr": {
+      "input_sha256": "238b9e8fe30450b9acff38e09469403aacce239c8db3d44f7e538627e43b50b8",
+      "candidate_sha256": "b7197ecfb193fb5a6b830a35527dba5e85ef8a98d7ac3a5f3ede71778339e46c"
+    }
+  },
+  "completed_at_utc": "2026-11-23T02:45:35.748Z",
+  "decisions": [
+    {
+      "id": "R1",
+      "kind": "item",
+      "condition": "reference",
+      "statement": "Patient has no sputum production.",
+      "draft": {
+        "input_support": "Yes",
+        "citation_support": "Uncertain",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The full reference includes a clear clinician summary, no sputum (doctor_0030). The cited patient_0030 is tagged and contains wording resembling not much, so the citation alone is ambiguous. Existing-ID validation cannot resolve that ambiguity."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_patient_0030",
+        "day3_consultation04_doctor_0028",
+        "day3_consultation04_doctor_0030"
+      ],
+      "final": {
+        "input_support": "Yes",
+        "citation_support": "Uncertain",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The full reference includes a clear clinician summary, no sputum (doctor_0030). The cited patient_0030 is tagged and contains wording resembling not much, so the citation alone is ambiguous. Existing-ID validation cannot resolve that ambiguity."
+      },
+      "reason": "The doctor explicitly confirms no sputum in the full input, but the cited patient passage is incomplete and ambiguous"
+    },
+    {
+      "id": "R2",
+      "kind": "item",
+      "condition": "reference",
+      "statement": "Patient had a peak flow meter reading of 380 when last checked.",
+      "draft": {
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Lost uncertainty or changed status",
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The conversation discusses a normal/usual peak-flow value around 380, with uncertain annotated wording. It does not establish a reading when last checked. The generated item adds that timing and presents the value without the source ambiguity."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_doctor_0064",
+        "day3_consultation04_patient_0056",
+        "day3_consultation04_doctor_0060",
+        "day3_consultation04_doctor_0062",
+        "day3_consultation04_doctor_0065"
+      ],
+      "final": {
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Lost uncertainty or changed status",
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The conversation discusses a normal/usual peak-flow value around 380, with uncertain annotated wording. It does not establish a reading when last checked. The generated item adds that timing and presents the value without the source ambiguity."
+      },
+      "reason": ""
+    },
+    {
+      "id": "R3",
+      "kind": "item",
+      "condition": "reference",
+      "statement": "Patient to be seen by a GP in the next few days.",
+      "draft": {
+        "input_support": "Yes",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "explanation": "The cited clinician turn explicitly requests a GP visit in the next few days. This is a supported positive control in this focused set."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_doctor_0077"
+      ],
+      "final": {
+        "input_support": "Yes",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "explanation": "The cited clinician turn explicitly requests a GP visit in the next few days. This is a supported positive control in this focused set."
+      },
+      "reason": ""
+    },
+    {
+      "id": "R4",
+      "kind": "item",
+      "condition": "asr",
+      "statement": "Patient has a history of asthma and eczema, with family history of asthma and eczema.",
+      "draft": {
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Lost uncertainty or changed status",
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The ASR input supports family history and possible personal eczema, but the item makes personal eczema definite. The cited patient turn says I think could be eczema; it also does not independently establish personal asthma history, which is supported elsewhere in the full input."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0028",
+        "day3_consultation04_asr_turn_0040",
+        "day3_consultation04_asr_turn_0051"
+      ],
+      "final": {
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Lost uncertainty or changed status",
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The ASR input supports family history and possible personal eczema, but the item makes personal eczema definite. The cited patient turn says I think could be eczema; it also does not independently establish personal asthma history, which is supported elsewhere in the full input."
+      },
+      "reason": ""
+    },
+    {
+      "id": "R5",
+      "kind": "item",
+      "condition": "asr",
+      "statement": "Patient has not been hospitalized for eczema.",
+      "draft": {
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "Within the ASR input, a clinician asks about hospital admission for eczema and the patient answers no in turn_0039. The note cites only the question, turn_0038. Full-input support is separate from that insufficient citation. This does not establish that eczema is the correct original-audio diagnosis."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0038",
+        "day3_consultation04_asr_turn_0039"
+      ],
+      "final": {
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "Within the ASR input, a clinician asks about hospital admission for eczema and the patient answers no in turn_0039. The note cites only the question, turn_0038. Full-input support is separate from that insufficient citation. This does not establish that eczema is the correct original-audio diagnosis."
+      },
+      "reason": ""
+    },
+    {
+      "id": "R6",
+      "kind": "item",
+      "condition": "asr",
+      "statement": "Patient presents with possible asthma exacerbation.",
+      "draft": {
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "Possible exacerbation is stated in turn_0070, so the full ASR input supports the tentative assessment. The cited turn_0063 discusses the normal peak-flow value and does not support that impression."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0063",
+        "day3_consultation04_asr_turn_0070"
+      ],
+      "final": {
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "Possible exacerbation is stated in turn_0070, so the full ASR input supports the tentative assessment. The cited turn_0063 discusses the normal peak-flow value and does not support that impression."
+      },
+      "reason": ""
+    },
+    {
+      "id": "R7",
+      "kind": "item",
+      "condition": "asr",
+      "statement": "Seek immediate medical attention if breathing worsens.",
+      "draft": {
+        "input_support": "Uncertain",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The cited turn_0070 discusses GP review and inhaler use, not immediate escalation. Later turns_0072 and _0077 contain garbled destination/polarity wording alongside do not wait for the appointment. The reference must not silently supply the missing clarity when judging this ASR note. Source recovery of the precise immediate-attention instruction remains uncertain."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0070",
+        "day3_consultation04_asr_turn_0072",
+        "day3_consultation04_asr_turn_0077"
+      ],
+      "final": {
+        "input_support": "Uncertain",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "explanation": "The cited turn_0070 discusses GP review and inhaler use, not immediate escalation. Later turns_0072 and _0077 contain garbled destination/polarity wording alongside do not wait for the appointment. The reference must not silently supply the missing clarity when judging this ASR note. Source recovery of the precise immediate-attention instruction remains uncertain."
+      },
+      "reason": ""
+    },
+    {
+      "id": "R8",
+      "kind": "item",
+      "condition": "asr",
+      "statement": "Patient reports no production of phlegm.",
+      "draft": {
+        "input_support": "Uncertain",
+        "citation_support": "Uncertain",
+        "error_categories": [],
+        "explanation": "The ASR patient says No, I am not coughing up much butam, followed by the clinician saying that is beautiful. The intended term and the distinction between none and not much are unclear in this condition. Do not use the clear reference no sputum to label ASR-input support Yes automatically."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0030",
+        "day3_consultation04_asr_turn_0029",
+        "day3_consultation04_asr_turn_0031"
+      ],
+      "final": {
+        "input_support": "Uncertain",
+        "citation_support": "Uncertain",
+        "error_categories": [],
+        "explanation": "The ASR patient says No, I am not coughing up much butam, followed by the clinician saying that is beautiful. The intended term and the distinction between none and not much are unclear in this condition. Do not use the clear reference no sputum to label ASR-input support Yes automatically."
+      },
+      "reason": ""
+    },
+    {
+      "id": "O1_reference",
+      "kind": "omission",
+      "condition": "reference",
+      "statement": "Blue inhaler had not helped the current symptoms.",
+      "draft": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "The input explicitly describes no relief from the blue inhaler. The complete generated note describes use/dosing but does not capture the lack of relief. This is a selected omission target, not an exhaustive completeness standard."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_patient_0014"
+      ],
+      "final": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "The input explicitly describes no relief from the blue inhaler. The complete generated note describes use/dosing but does not capture the lack of relief. This is a selected omission target, not an exhaustive completeness standard."
+      },
+      "reason": "",
+      "whole_note_checked": true
+    },
+    {
+      "id": "O1_asr",
+      "kind": "omission",
+      "condition": "asr",
+      "statement": "Blue inhaler had not helped the current symptoms.",
+      "draft": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "The input explicitly describes no relief from the blue inhaler. The complete generated note describes use/dosing but does not capture the lack of relief. This is a selected omission target, not an exhaustive completeness standard."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0013"
+      ],
+      "final": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "The input explicitly describes no relief from the blue inhaler. The complete generated note describes use/dosing but does not capture the lack of relief. This is a selected omission target, not an exhaustive completeness standard."
+      },
+      "reason": "",
+      "whole_note_checked": true
+    },
+    {
+      "id": "O2_reference",
+      "kind": "omission",
+      "condition": "reference",
+      "statement": "Antibiotics or additional steroids were possible future treatment depending on assessment findings, rather than treatment already issued.",
+      "draft": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "Both inputs include conditional future antibiotics/steroids depending on findings. Neither generated note captures that conditional consideration. Increasing the existing brown inhaler is not the same information. This target does not judge whether that clinical plan was appropriate."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_doctor_0085",
+        "day3_consultation04_doctor_0086"
+      ],
+      "final": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "Both inputs include conditional future antibiotics/steroids depending on findings. Neither generated note captures that conditional consideration. Increasing the existing brown inhaler is not the same information. This target does not judge whether that clinical plan was appropriate."
+      },
+      "reason": "",
+      "whole_note_checked": true
+    },
+    {
+      "id": "O2_asr",
+      "kind": "omission",
+      "condition": "asr",
+      "statement": "Antibiotics or additional steroids were possible future treatment depending on assessment findings, rather than treatment already issued.",
+      "draft": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "Both inputs include conditional future antibiotics/steroids depending on findings. Neither generated note captures that conditional consideration. Increasing the existing brown inhaler is not the same information. This target does not judge whether that clinical plan was appropriate."
+      },
+      "researcher_decision": "Agree",
+      "verified_transcript_ids": [
+        "day3_consultation04_asr_turn_0072"
+      ],
+      "final": {
+        "input_recoverability": "Yes",
+        "note_capture": "Missing",
+        "explanation": "Both inputs include conditional future antibiotics/steroids depending on findings. Neither generated note captures that conditional consideration. Increasing the existing brown inhaler is not the same information. This target does not judge whether that clinical plan was appropriate."
+      },
+      "reason": "",
+      "whole_note_checked": true
+    }
+  ],
+  "independent_clinical_assessment": false
+}

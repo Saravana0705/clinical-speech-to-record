@@ -1,0 +1,33 @@
+{
+  "format": "soap_focused_review_receipt_v1",
+  "case_id": "day3_consultation04",
+  "decisions_sha256": "3d5472a5adaa7b158ade3850f7ee3c5757758153e1b49bc1da7216e02ca2e1c4",
+  "completed_at_utc": "2026-11-23T02:45:35.748Z",
+  "reviewed_rows": 12,
+  "items": 8,
+  "omission_checks": 4,
+  "researcher_decisions": {
+    "Agree": 12
+  },
+  "item_label_counts": {
+    "input_support": {
+      "Yes": 4,
+      "Partial": 2,
+      "Uncertain": 2
+    },
+    "citation_support": {
+      "Uncertain": 2,
+      "Partial": 2,
+      "Yes": 1,
+      "No": 3
+    }
+  },
+  "omission_missing": 4,
+  "source_ids_valid": true,
+  "omission_whole_note_checks_recorded": true,
+  "input_and_candidate_hashes_verified": true,
+  "scope": "8 purposively selected item judgments and 4 omission checks; not a full-note or full-development score",
+  "independent_clinical_assessment": false,
+  "uncertainty_retained": true,
+  "original_outputs_changed": false
+}
