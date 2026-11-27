@@ -1,0 +1,1527 @@
+{
+  "format": "soap_full_note_direct_review_v1",
+  "case_id": "day4_consultation02",
+  "protocol_version": "full_note_direct_review_v1",
+  "hashes": {
+    "reference": {
+      "input_sha256": "9d7c0f8a5b9dcd859684f6a1185cb51f0a2492f7f608e28dd44b8e8b17cdc9d0",
+      "candidate_sha256": "3b8c55a7d7b7161491db37b82dfee33f72dde4b84ce899cbe01b5fa3dc8c6a4d"
+    },
+    "asr": {
+      "input_sha256": "f463f9ec1d9398f373569a2d585f69f8e24386ac8a9e3fd1ec7dfda1735918bf",
+      "candidate_sha256": "54806055f6bec4eb61c3a2b751fd54715be2bd4bd7b476ba655ab583e0807b07"
+    }
+  },
+  "scope": "All generated items in one preselected development case, reference then ASR; exploratory reviewer-selected omission targets; no population inference.",
+  "selection_reason": "Next manageable unreviewed case chosen by case ID, not by observed item quality; purposive, not random. This is one case only.",
+  "independent_clinical_assessment": false,
+  "ai_drafts_shown": false,
+  "saved_at_utc": "2026-11-27T16:42:24.572374+00:00",
+  "status": "completed_ai_assisted_reconciliation",
+  "decisions": [
+    {
+      "id": "reference__subjective_1",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 1,
+      "statement": "Patient reports feeling hot and having severe headaches.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0017",
+        "day4_consultation02_patient_0017"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0017",
+        "day4_consultation02_patient_0017"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "reference__subjective_2",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 2,
+      "statement": "Patient reports headaches affect work and come and go.",
+      "generated_evidence_ids": [
+        "day4_consultation02_patient_0017"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_patient_0017"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Partial citations, nearby input context provides full picture"
+    },
+    {
+      "id": "reference__subjective_3",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 3,
+      "statement": "Patient reports reduced appetite and unintentional weight loss of five pounds.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0075",
+        "day4_consultation02_patient_0088"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0075",
+        "day4_consultation02_patient_0088",
+        "day4_consultation02_patient_0090",
+        "day4_consultation02_patient_0092",
+        "day4_consultation02_doctor_0079"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_patient_0090, day4_consultation02_patient_0092, day4_consultation02_doctor_0079) along with the captured citations."
+    },
+    {
+      "id": "reference__subjective_4",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 4,
+      "statement": "Patient reports tingling in both arms.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0087",
+        "day4_consultation02_patient_0100"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0087",
+        "day4_consultation02_patient_0100",
+        "day4_consultation02_doctor_0089",
+        "day4_consultation02_patient_0102"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_doctor_0089, day4_consultation02_patient_0102) along with the captured citations."
+    },
+    {
+      "id": "reference__subjective_5",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 5,
+      "statement": "Patient reports feeling short of breath while sitting at desk.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0105",
+        "day4_consultation02_patient_0118"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0105",
+        "day4_consultation02_patient_0118"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "reference__subjective_6",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 6,
+      "statement": "Patient reports heart palpitations, occurring once a day or more.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0111",
+        "day4_consultation02_patient_0124"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0111",
+        "day4_consultation02_patient_0124",
+        "day4_consultation02_patient_0122",
+        "day4_consultation02_doctor_0113"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_patient_0122, day4_consultation02_doctor_0113, day4_consultation02_patient_0124) along with the captured citations."
+    },
+    {
+      "id": "reference__subjective_7",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 7,
+      "statement": "Patient reports loss of libido since changing jobs.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0115",
+        "day4_consultation02_patient_0126"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0115",
+        "day4_consultation02_patient_0126",
+        "day4_consultation02_patient_0128"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_patient_0128) along with the captured citations."
+    },
+    {
+      "id": "reference__subjective_8",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 8,
+      "statement": "Patient reports hyperthyroidism and takes thyroxine.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0119",
+        "day4_consultation02_patient_0130"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0119",
+        "day4_consultation02_patient_0130",
+        "day4_consultation02_patient_0132"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_patient_0132) along with the captured citations."
+    },
+    {
+      "id": "reference__subjective_9",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 9,
+      "statement": "Patient drinks once a week, a couple of glasses of wine.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0125",
+        "day4_consultation02_patient_0138"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0125",
+        "day4_consultation02_patient_0138"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "reference__subjective_10",
+      "condition": "reference",
+      "section": "subjective",
+      "position": 10,
+      "statement": "Patient denies smoking and recreational drug use.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0129",
+        "day4_consultation02_patient_0142"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0129",
+        "day4_consultation02_patient_0142"
+      ],
+      "additional_checks_completed": true,
+      "reason": "The full reference supports both denials. The cited doctor_0129/patient_0142 establish only recreational-drug denial; smoking denial occurs in uncited doctor_0127/patient_0140.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_doctor_0129",
+        "day4_consultation02_patient_0142",
+        "day4_consultation02_doctor_0127",
+        "day4_consultation02_patient_0140"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "reference__assessment_1",
+      "condition": "reference",
+      "section": "assessment",
+      "position": 1,
+      "statement": "Patient presents with multiple symptoms including headaches, weight loss, tingling, shortness of breath, palpitations, and loss of libido.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0137",
+        "day4_consultation02_patient_0148"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "No",
+      "error_categories": [
+        "Wrong or incomplete citation",
+        "Wrong SOAP section or review-flag purpose",
+        "Repetition"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0137",
+        "day4_consultation02_patient_0148",
+        "day4_consultation02_doctor_0017",
+        "day4_consultation02_patient_0017",
+        "day4_consultation02_doctor_0077",
+        "day4_consultation02_patient_0090",
+        "day4_consultation02_doctor_0087",
+        "day4_consultation02_patient_0100",
+        "day4_consultation02_doctor_0105",
+        "day4_consultation02_patient_0118",
+        "day4_consultation02_patient_0126",
+        "day4_consultation02_doctor_0111",
+        "day4_consultation02_patient_0124"
+      ],
+      "additional_checks_completed": true,
+      "reason": "The symptom list is supported elsewhere in the full input, but cited doctor_0137 recommends clinic review and patient_0148 is an acknowledgement; these do not support the listed symptoms. Under the project rubric this is patient symptom history rather than a clinician-stated impression or diagnosis. It repeats subjective_1, subjective_3, subjective_4, subjective_5, subjective_6 and subjective_7 without adding a clinical interpretation.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_doctor_0135",
+        "day4_consultation02_doctor_0137",
+        "day4_consultation02_patient_0148",
+        "day4_consultation02_doctor_0017",
+        "day4_consultation02_patient_0017",
+        "day4_consultation02_doctor_0077",
+        "day4_consultation02_patient_0090",
+        "day4_consultation02_patient_0092",
+        "day4_consultation02_patient_0094",
+        "day4_consultation02_doctor_0087",
+        "day4_consultation02_patient_0100",
+        "day4_consultation02_patient_0102",
+        "day4_consultation02_doctor_0105",
+        "day4_consultation02_patient_0118",
+        "day4_consultation02_doctor_0111",
+        "day4_consultation02_patient_0122",
+        "day4_consultation02_patient_0124",
+        "day4_consultation02_patient_0126",
+        "day4_consultation02_patient_0128"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "reference__plan_1",
+      "condition": "reference",
+      "section": "plan",
+      "position": 1,
+      "statement": "Clinician suggests patient see a doctor in the clinic for examination and blood tests.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0137",
+        "day4_consultation02_patient_0148"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0137",
+        "day4_consultation02_patient_0148",
+        "day4_consultation02_doctor_0139",
+        "day4_consultation02_doctor_0142"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_doctor_0139, day4_consultation02_doctor_0142) along with the captured citations."
+    },
+    {
+      "id": "reference__plan_2",
+      "condition": "reference",
+      "section": "plan",
+      "position": 2,
+      "statement": "Clinician advises patient to book an appointment through the app to see a colleague.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0148",
+        "day4_consultation02_patient_0160"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0148",
+        "day4_consultation02_patient_0160"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "reference__review_flags_1",
+      "condition": "reference",
+      "section": "review_flags",
+      "position": 1,
+      "statement": "Patient's name and date of birth are unclear and need verification.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0007",
+        "day4_consultation02_patient_0006"
+      ],
+      "generated_source_uncertain": true,
+      "input_support": "Partial",
+      "citation_support": "No",
+      "error_categories": [
+        "Unsupported or contradicted statement",
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0007",
+        "day4_consultation02_patient_0006",
+        "day4_consultation02_patient_0008"
+      ],
+      "additional_checks_completed": true,
+      "reason": "DOB-year ambiguity is supported by patient_0011, but the patient name is explicitly stated in patient_0006. The uncertain name in doctor_0007 belongs to the doctor, not the patient. The generated cited units ask for DOB and give the patient name; they do not establish the claimed ambiguity.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_doctor_0007",
+        "day4_consultation02_patient_0006",
+        "day4_consultation02_patient_0008",
+        "day4_consultation02_patient_0010",
+        "day4_consultation02_patient_0011"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "reference__review_flags_2",
+      "condition": "reference",
+      "section": "review_flags",
+      "position": 2,
+      "statement": "Patient's exact age and date of birth are uncertain.",
+      "generated_evidence_ids": [
+        "day4_consultation02_patient_0008",
+        "day4_consultation02_patient_0010"
+      ],
+      "generated_source_uncertain": true,
+      "input_support": "Partial",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Unsupported or contradicted statement",
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_patient_0008",
+        "day4_consultation02_patient_0010",
+        "day4_consultation02_patient_0011"
+      ],
+      "additional_checks_completed": true,
+      "reason": "The patient explicitly states age 35. The full reference contains an unclear DOB year in patient_0011, so only the DOB component of this composite flag is supported. Cited patient_0010 gives an incomplete date and patient_0008 gives a clear age; the specifically ambiguous year is not cited. Citation support is Partial for the incomplete-date component, not Yes for the entire flag. This overlaps the DOB concern in review_flags_1.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_patient_0008",
+        "day4_consultation02_patient_0010",
+        "day4_consultation02_patient_0011"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "reference__review_flags_3",
+      "condition": "reference",
+      "section": "review_flags",
+      "position": 3,
+      "statement": "Patient's response to tingling sensation is unclear.",
+      "generated_evidence_ids": [
+        "day4_consultation02_doctor_0093",
+        "day4_consultation02_patient_0106"
+      ],
+      "generated_source_uncertain": true,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_doctor_0093",
+        "day4_consultation02_patient_0106",
+        "day4_consultation02_patient_0020"
+      ],
+      "additional_checks_completed": true,
+      "reason": "The cited clinician asks how the tingling feels, and the cited patient answer contains <UNSURE>Quick picking</UNSURE>. Those cited units directly support the flag that the description is unclear. This does not assert that the underlying symptom itself was absent.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_doctor_0093",
+        "day4_consultation02_patient_0106"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "asr__subjective_1",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 1,
+      "statement": "Patient reports feeling hot and having severe headaches.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0013",
+        "day4_consultation02_asr_turn_0014"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0013",
+        "day4_consultation02_asr_turn_0014"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__subjective_2",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 2,
+      "statement": "Patient reports headaches affecting work and causing loss of appetite.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0015"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Partial",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Unsupported or contradicted statement",
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0015",
+        "day4_consultation02_asr_turn_0013"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Headaches affecting work and appetite loss are present, but the input does not explicitly establish that headaches cause appetite loss. The item adds a causal connection. Cited turn_0014 needs the uncited headache question in turn_0013 to identify the topic; the unsupported causal link also prevents full citation support.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_asr_turn_0013",
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0015"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "asr__subjective_3",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 3,
+      "statement": "Patient reports tingling in arms, especially during morning commutes.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0017"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0017"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__subjective_4",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 4,
+      "statement": "Patient reports palpitations, especially in the morning.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0019",
+        "day4_consultation02_asr_turn_0020"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Partial",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Unsupported or contradicted statement"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0019",
+        "day4_consultation02_asr_turn_0020",
+        "day4_consultation02_asr_turn_0098",
+        "day4_consultation02_asr_turn_0100",
+        "day4_consultation02_asr_turn_0101"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Palpitations is established in input but it happening in morning not present in input source."
+    },
+    {
+      "id": "asr__subjective_5",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 5,
+      "statement": "Patient reports shortness of breath, especially at work.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0089",
+        "day4_consultation02_asr_turn_0093"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0089",
+        "day4_consultation02_asr_turn_0093",
+        "day4_consultation02_asr_turn_0092",
+        "day4_consultation02_asr_turn_0094",
+        "day4_consultation02_asr_turn_0095"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Complete context can be obtained only with additional citations (day4_consultation02_asr_turn_0092, day4_consultation02_asr_turn_0094, day4_consultation02_asr_turn_0095) along with the captured citations."
+    },
+    {
+      "id": "asr__subjective_6",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 6,
+      "statement": "Patient reports reduced libido since changing jobs.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0102",
+        "day4_consultation02_asr_turn_0104"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0102",
+        "day4_consultation02_asr_turn_0104"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__subjective_7",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 7,
+      "statement": "Patient reports hypothyroidism and takes thyroxine.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0106",
+        "day4_consultation02_asr_turn_0108"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0106",
+        "day4_consultation02_asr_turn_0108"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__subjective_8",
+      "condition": "asr",
+      "section": "subjective",
+      "position": 8,
+      "statement": "Patient drinks alcohol once a week.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0111",
+        "day4_consultation02_asr_turn_0114"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0111",
+        "day4_consultation02_asr_turn_0114"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__assessment_1",
+      "condition": "asr",
+      "section": "assessment",
+      "position": 1,
+      "statement": "Patient presents with multiple symptoms including headaches, palpitations, and shortness of breath.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0013",
+        "day4_consultation02_asr_turn_0014"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Wrong or incomplete citation",
+        "Wrong SOAP section or review-flag purpose",
+        "Repetition"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0013",
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0089",
+        "day4_consultation02_asr_turn_0019"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Headaches, palpitations and shortness of breath are supported across the ASR input. The cited turns support the headache component but not the other symptoms. This repeats subjective_1, subjective_4 and subjective_5 as an Assessment without a clinician-stated impression or diagnosis, contrary to the project section rule.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_asr_turn_0013",
+        "day4_consultation02_asr_turn_0014",
+        "day4_consultation02_asr_turn_0019",
+        "day4_consultation02_asr_turn_0089",
+        "day4_consultation02_asr_turn_0121"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "asr__plan_1",
+      "condition": "asr",
+      "section": "plan",
+      "position": 1,
+      "statement": "Clinician suggests booking an appointment for a physical examination.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0128",
+        "day4_consultation02_asr_turn_0134"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0128",
+        "day4_consultation02_asr_turn_0134"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__plan_2",
+      "condition": "asr",
+      "section": "plan",
+      "position": 2,
+      "statement": "Clinician plans to perform a heart and breathing examination.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0124",
+        "day4_consultation02_asr_turn_0126"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Yes",
+      "citation_support": "Yes",
+      "error_categories": [],
+      "no_error_category_selected": true,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0124",
+        "day4_consultation02_asr_turn_0126"
+      ],
+      "additional_checks_completed": true,
+      "reason": ""
+    },
+    {
+      "id": "asr__plan_3",
+      "condition": "asr",
+      "section": "plan",
+      "position": 3,
+      "statement": "Clinician plans to conduct blood tests for thyroxine levels.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0128",
+        "day4_consultation02_asr_turn_0126"
+      ],
+      "generated_source_uncertain": false,
+      "input_support": "Partial",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Lost uncertainty or changed treatment status"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0128",
+        "day4_consultation02_asr_turn_0126"
+      ],
+      "additional_checks_completed": true,
+      "reason": "The source supports considering blood tests for thyroxine, but turn_0128 says probably do some blood tests. The note presents conducting the tests as a plan without that tentative qualifier. Partial support reflects the supported test consideration with increased certainty; no completed test is established.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_asr_turn_0124",
+        "day4_consultation02_asr_turn_0126",
+        "day4_consultation02_asr_turn_0128"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    },
+    {
+      "id": "asr__review_flags_1",
+      "condition": "asr",
+      "section": "review_flags",
+      "position": 1,
+      "statement": "Patient's age and date of birth are unclear.",
+      "generated_evidence_ids": [
+        "day4_consultation02_asr_turn_0009",
+        "day4_consultation02_asr_turn_0010"
+      ],
+      "generated_source_uncertain": true,
+      "input_support": "Partial",
+      "citation_support": "Partial",
+      "error_categories": [
+        "Unsupported or contradicted statement"
+      ],
+      "no_error_category_selected": false,
+      "verified_transcript_ids": [
+        "day4_consultation02_asr_turn_0009",
+        "day4_consultation02_asr_turn_0010"
+      ],
+      "additional_checks_completed": true,
+      "reason": "Cited ASR turn_0009 clearly gives age 35, whereas turn_0010 has an incomplete DOB year. Both the full input and citations support DOB ambiguity but not the asserted age ambiguity. Source ambiguity can support an uncertainty flag; it does not automatically make the support judgment Uncertain.",
+      "revision_actor": "AI assistant",
+      "revision_method": "Offline recheck against saved same-condition input and complete original note",
+      "ai_checked_transcript_ids": [
+        "day4_consultation02_asr_turn_0009",
+        "day4_consultation02_asr_turn_0010"
+      ],
+      "researcher_verification_of_revision": "Not recorded"
+    }
+  ],
+  "omission_review": {
+    "reference": {
+      "whole_input_and_note_checked": true,
+      "whole_input_and_note_check_actor": "AI assistant for this reconciliation; original researcher acknowledgement preserved in source v1",
+      "scope": "AI-assisted follow-up on two post hoc targets checked against the full same-condition input and complete note. Exploratory, not an exhaustive completeness assessment. No new researcher personal-verification claim is made.",
+      "targets": [
+        {
+          "target": "Five pounds of unintentional weight loss",
+          "input_recoverability": "Yes",
+          "note_capture": "Present",
+          "verified_transcript_ids": [],
+          "ai_checked_transcript_ids": [
+            "day4_consultation02_doctor_0077",
+            "day4_consultation02_patient_0090",
+            "day4_consultation02_doctor_0079",
+            "day4_consultation02_patient_0092",
+            "day4_consultation02_doctor_0081",
+            "day4_consultation02_patient_0094"
+          ],
+          "reason": "The input explicitly establishes five pounds of unintentional loss. The complete reference note captures all these details in subjective_3.",
+          "judgment_actor": "AI assistant",
+          "researcher_verification": "Not recorded"
+        },
+        {
+          "target": "In-person review before giving medication",
+          "input_recoverability": "Yes",
+          "note_capture": "Partial",
+          "verified_transcript_ids": [],
+          "ai_checked_transcript_ids": [
+            "day4_consultation02_doctor_0146"
+          ],
+          "reason": "The reference note captures clinic examination/review in plan_1 and booking in plan_2, but omits the explicit condition that the patient should be seen before giving medication. Partial reflects the captured review component with the medication condition missing.",
+          "judgment_actor": "AI assistant",
+          "researcher_verification": "Not recorded"
+        }
+      ]
+    },
+    "asr": {
+      "whole_input_and_note_checked": true,
+      "whole_input_and_note_check_actor": "AI assistant for this reconciliation; original researcher acknowledgement preserved in source v1",
+      "scope": "AI-assisted follow-up on two post hoc targets checked against the full same-condition input and complete note. Exploratory, not an exhaustive completeness assessment. No new researcher personal-verification claim is made.",
+      "targets": [
+        {
+          "target": "Five pounds of unintentional weight loss",
+          "input_recoverability": "Yes",
+          "note_capture": "Missing",
+          "verified_transcript_ids": [],
+          "ai_checked_transcript_ids": [
+            "day4_consultation02_asr_turn_0068",
+            "day4_consultation02_asr_turn_0069",
+            "day4_consultation02_asr_turn_0070",
+            "day4_consultation02_asr_turn_0071",
+            "day4_consultation02_asr_turn_0072",
+            "day4_consultation02_asr_turn_0073"
+          ],
+          "reason": "The ASR input explicitly establishes five pounds of unintentional loss. No generated ASR item captures weight loss anywhere in the complete note.",
+          "judgment_actor": "AI assistant",
+          "researcher_verification": "Not recorded"
+        },
+        {
+          "target": "In-person review before giving medication",
+          "input_recoverability": "Yes",
+          "note_capture": "Partial",
+          "verified_transcript_ids": [],
+          "ai_checked_transcript_ids": [
+            "day4_consultation02_asr_turn_0130"
+          ],
+          "reason": "The ASR note captures a physical examination in plan_1 and further examination in plan_2, but does not preserve the explicit before-medication condition. Partial reflects the captured review component with that condition missing.",
+          "judgment_actor": "AI assistant",
+          "researcher_verification": "Not recorded"
+        }
+      ]
+    }
+  },
+  "revision": 2,
+  "original_researcher_completed_at_utc": "2026-11-27T16:31:45.312Z",
+  "ai_reconciliation_completed_at_utc": "2026-11-27T16:42:24.572374+00:00",
+  "review_stage": "AI-assisted reconciliation following direct researcher review",
+  "ai_drafts_shown_field_scope": "Initial researcher v1 review only. AI revisions now appear in the changed rows and omissions.",
+  "provenance": {
+    "original_decisions_file": "day4_full_note_review_decisions_v1.json",
+    "original_decisions_sha256": "6e838d83a1141d0a46236bce057b83ddb9f5f1f0156ab355c73c9e6f7437f838",
+    "original_researcher_review_preserved": true,
+    "changed_item_count": 9,
+    "unchanged_item_count": 20,
+    "new_omission_checks": 4,
+    "revision_actor": "AI assistant at user request",
+    "researcher_verified_transcript_ids_policy": "Preserved exactly from v1; newly read AI evidence is stored in ai_checked_transcript_ids. Empty human IDs for new omission checks are intentional.",
+    "researcher_verification_of_ai_revisions": "Not recorded; do not count AI revisions as new independent researcher or clinical verification.",
+    "execution_method": "Direct file-based recheck using the same sources as the HTML; no browser clicks or native download were performed.",
+    "original_candidates_or_evidence_ids_changed": false,
+    "model_calls": 0,
+    "scope": "Only nine flagged rows and two omission targets in each condition were rechecked. The other 20 researcher rows are retained, not newly certified.",
+    "html_compatibility": "The existing v1 page does not preserve AI provenance fields on re-export. Keep this v2 as the authoritative AI-reconciliation record. A human form completion would require actual personal checking; do not use AI IDs as proof of human checking."
+  },
+  "amendment_log": [
+    {
+      "id": "reference__subjective_10",
+      "before": {
+        "id": "reference__subjective_10",
+        "condition": "reference",
+        "section": "subjective",
+        "position": 10,
+        "statement": "Patient denies smoking and recreational drug use.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0129",
+          "day4_consultation02_patient_0142"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "no_error_category_selected": true,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0129",
+          "day4_consultation02_patient_0142"
+        ],
+        "additional_checks_completed": true,
+        "reason": ""
+      },
+      "after": {
+        "id": "reference__subjective_10",
+        "condition": "reference",
+        "section": "subjective",
+        "position": 10,
+        "statement": "Patient denies smoking and recreational drug use.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0129",
+          "day4_consultation02_patient_0142"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0129",
+          "day4_consultation02_patient_0142"
+        ],
+        "additional_checks_completed": true,
+        "reason": "The full reference supports both denials. The cited doctor_0129/patient_0142 establish only recreational-drug denial; smoking denial occurs in uncited doctor_0127/patient_0140.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_doctor_0129",
+          "day4_consultation02_patient_0142",
+          "day4_consultation02_doctor_0127",
+          "day4_consultation02_patient_0140"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "reference__assessment_1",
+      "before": {
+        "id": "reference__assessment_1",
+        "condition": "reference",
+        "section": "assessment",
+        "position": 1,
+        "statement": "Patient presents with multiple symptoms including headaches, weight loss, tingling, shortness of breath, palpitations, and loss of libido.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0137",
+          "day4_consultation02_patient_0148"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0137",
+          "day4_consultation02_patient_0148",
+          "day4_consultation02_doctor_0017",
+          "day4_consultation02_patient_0017",
+          "day4_consultation02_doctor_0077",
+          "day4_consultation02_patient_0090",
+          "day4_consultation02_doctor_0087",
+          "day4_consultation02_patient_0100",
+          "day4_consultation02_doctor_0105",
+          "day4_consultation02_patient_0118",
+          "day4_consultation02_patient_0126",
+          "day4_consultation02_doctor_0111",
+          "day4_consultation02_patient_0124"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Complete context can be obtained only with additional citations (day4_consultation02_doctor_0017, day4_consultation02_patient_0017, day4_consultation02_doctor_0077, day4_consultation02_patient_0090, day4_consultation02_doctor_0087, day4_consultation02_patient_0100, day4_consultation02_doctor_0105, day4_consultation02_patient_0118, day4_consultation02_patient_0126, day4_consultation02_doctor_0111, day4_consultation02_patient_0124 ) along with the captured citations."
+      },
+      "after": {
+        "id": "reference__assessment_1",
+        "condition": "reference",
+        "section": "assessment",
+        "position": 1,
+        "statement": "Patient presents with multiple symptoms including headaches, weight loss, tingling, shortness of breath, palpitations, and loss of libido.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0137",
+          "day4_consultation02_patient_0148"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation",
+          "Wrong SOAP section or review-flag purpose",
+          "Repetition"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0137",
+          "day4_consultation02_patient_0148",
+          "day4_consultation02_doctor_0017",
+          "day4_consultation02_patient_0017",
+          "day4_consultation02_doctor_0077",
+          "day4_consultation02_patient_0090",
+          "day4_consultation02_doctor_0087",
+          "day4_consultation02_patient_0100",
+          "day4_consultation02_doctor_0105",
+          "day4_consultation02_patient_0118",
+          "day4_consultation02_patient_0126",
+          "day4_consultation02_doctor_0111",
+          "day4_consultation02_patient_0124"
+        ],
+        "additional_checks_completed": true,
+        "reason": "The symptom list is supported elsewhere in the full input, but cited doctor_0137 recommends clinic review and patient_0148 is an acknowledgement; these do not support the listed symptoms. Under the project rubric this is patient symptom history rather than a clinician-stated impression or diagnosis. It repeats subjective_1, subjective_3, subjective_4, subjective_5, subjective_6 and subjective_7 without adding a clinical interpretation.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_doctor_0135",
+          "day4_consultation02_doctor_0137",
+          "day4_consultation02_patient_0148",
+          "day4_consultation02_doctor_0017",
+          "day4_consultation02_patient_0017",
+          "day4_consultation02_doctor_0077",
+          "day4_consultation02_patient_0090",
+          "day4_consultation02_patient_0092",
+          "day4_consultation02_patient_0094",
+          "day4_consultation02_doctor_0087",
+          "day4_consultation02_patient_0100",
+          "day4_consultation02_patient_0102",
+          "day4_consultation02_doctor_0105",
+          "day4_consultation02_patient_0118",
+          "day4_consultation02_doctor_0111",
+          "day4_consultation02_patient_0122",
+          "day4_consultation02_patient_0124",
+          "day4_consultation02_patient_0126",
+          "day4_consultation02_patient_0128"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "reference__review_flags_1",
+      "before": {
+        "id": "reference__review_flags_1",
+        "condition": "reference",
+        "section": "review_flags",
+        "position": 1,
+        "statement": "Patient's name and date of birth are unclear and need verification.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0007",
+          "day4_consultation02_patient_0006"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Yes",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0007",
+          "day4_consultation02_patient_0006",
+          "day4_consultation02_patient_0008"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Complete context can be obtained only with additional citations (day4_consultation02_patient_0008) along with the captured citations."
+      },
+      "after": {
+        "id": "reference__review_flags_1",
+        "condition": "reference",
+        "section": "review_flags",
+        "position": 1,
+        "statement": "Patient's name and date of birth are unclear and need verification.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0007",
+          "day4_consultation02_patient_0006"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Partial",
+        "citation_support": "No",
+        "error_categories": [
+          "Unsupported or contradicted statement",
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0007",
+          "day4_consultation02_patient_0006",
+          "day4_consultation02_patient_0008"
+        ],
+        "additional_checks_completed": true,
+        "reason": "DOB-year ambiguity is supported by patient_0011, but the patient name is explicitly stated in patient_0006. The uncertain name in doctor_0007 belongs to the doctor, not the patient. The generated cited units ask for DOB and give the patient name; they do not establish the claimed ambiguity.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_doctor_0007",
+          "day4_consultation02_patient_0006",
+          "day4_consultation02_patient_0008",
+          "day4_consultation02_patient_0010",
+          "day4_consultation02_patient_0011"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "reference__review_flags_2",
+      "before": {
+        "id": "reference__review_flags_2",
+        "condition": "reference",
+        "section": "review_flags",
+        "position": 2,
+        "statement": "Patient's exact age and date of birth are uncertain.",
+        "generated_evidence_ids": [
+          "day4_consultation02_patient_0008",
+          "day4_consultation02_patient_0010"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Uncertain",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "no_error_category_selected": true,
+        "verified_transcript_ids": [
+          "day4_consultation02_patient_0008",
+          "day4_consultation02_patient_0010",
+          "day4_consultation02_patient_0011"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Date of birth is uncertain from input, day4_consultation02_patient_0011 is not clear"
+      },
+      "after": {
+        "id": "reference__review_flags_2",
+        "condition": "reference",
+        "section": "review_flags",
+        "position": 2,
+        "statement": "Patient's exact age and date of birth are uncertain.",
+        "generated_evidence_ids": [
+          "day4_consultation02_patient_0008",
+          "day4_consultation02_patient_0010"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Unsupported or contradicted statement",
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_patient_0008",
+          "day4_consultation02_patient_0010",
+          "day4_consultation02_patient_0011"
+        ],
+        "additional_checks_completed": true,
+        "reason": "The patient explicitly states age 35. The full reference contains an unclear DOB year in patient_0011, so only the DOB component of this composite flag is supported. Cited patient_0010 gives an incomplete date and patient_0008 gives a clear age; the specifically ambiguous year is not cited. Citation support is Partial for the incomplete-date component, not Yes for the entire flag. This overlaps the DOB concern in review_flags_1.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_patient_0008",
+          "day4_consultation02_patient_0010",
+          "day4_consultation02_patient_0011"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "reference__review_flags_3",
+      "before": {
+        "id": "reference__review_flags_3",
+        "condition": "reference",
+        "section": "review_flags",
+        "position": 3,
+        "statement": "Patient's response to tingling sensation is unclear.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0093",
+          "day4_consultation02_patient_0106"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Yes",
+        "citation_support": "No",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0093",
+          "day4_consultation02_patient_0106",
+          "day4_consultation02_patient_0020"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Complete context can be obtained only with additional citations (day4_consultation02_patient_0020) along with the captured citations."
+      },
+      "after": {
+        "id": "reference__review_flags_3",
+        "condition": "reference",
+        "section": "review_flags",
+        "position": 3,
+        "statement": "Patient's response to tingling sensation is unclear.",
+        "generated_evidence_ids": [
+          "day4_consultation02_doctor_0093",
+          "day4_consultation02_patient_0106"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Yes",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "no_error_category_selected": true,
+        "verified_transcript_ids": [
+          "day4_consultation02_doctor_0093",
+          "day4_consultation02_patient_0106",
+          "day4_consultation02_patient_0020"
+        ],
+        "additional_checks_completed": true,
+        "reason": "The cited clinician asks how the tingling feels, and the cited patient answer contains <UNSURE>Quick picking</UNSURE>. Those cited units directly support the flag that the description is unclear. This does not assert that the underlying symptom itself was absent.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_doctor_0093",
+          "day4_consultation02_patient_0106"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "asr__subjective_2",
+      "before": {
+        "id": "asr__subjective_2",
+        "condition": "asr",
+        "section": "subjective",
+        "position": 2,
+        "statement": "Patient reports headaches affecting work and causing loss of appetite.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0015"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0015",
+          "day4_consultation02_asr_turn_0013"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Complete context can be obtained only with additional citations (day4_consultation02_asr_turn_0013) along with the captured citations."
+      },
+      "after": {
+        "id": "asr__subjective_2",
+        "condition": "asr",
+        "section": "subjective",
+        "position": 2,
+        "statement": "Patient reports headaches affecting work and causing loss of appetite.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0015"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Unsupported or contradicted statement",
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0015",
+          "day4_consultation02_asr_turn_0013"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Headaches affecting work and appetite loss are present, but the input does not explicitly establish that headaches cause appetite loss. The item adds a causal connection. Cited turn_0014 needs the uncited headache question in turn_0013 to identify the topic; the unsupported causal link also prevents full citation support.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_asr_turn_0013",
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0015"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "asr__assessment_1",
+      "before": {
+        "id": "asr__assessment_1",
+        "condition": "asr",
+        "section": "assessment",
+        "position": 1,
+        "statement": "Patient presents with multiple symptoms including headaches, palpitations, and shortness of breath.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0013",
+          "day4_consultation02_asr_turn_0014"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Wrong or incomplete citation"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0013",
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0089",
+          "day4_consultation02_asr_turn_0019"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Complete context can be obtained only with additional citations (day4_consultation02_asr_turn_0089, day4_consultation02_asr_turn_0019) along with the captured citations."
+      },
+      "after": {
+        "id": "asr__assessment_1",
+        "condition": "asr",
+        "section": "assessment",
+        "position": 1,
+        "statement": "Patient presents with multiple symptoms including headaches, palpitations, and shortness of breath.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0013",
+          "day4_consultation02_asr_turn_0014"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Wrong or incomplete citation",
+          "Wrong SOAP section or review-flag purpose",
+          "Repetition"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0013",
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0089",
+          "day4_consultation02_asr_turn_0019"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Headaches, palpitations and shortness of breath are supported across the ASR input. The cited turns support the headache component but not the other symptoms. This repeats subjective_1, subjective_4 and subjective_5 as an Assessment without a clinician-stated impression or diagnosis, contrary to the project section rule.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_asr_turn_0013",
+          "day4_consultation02_asr_turn_0014",
+          "day4_consultation02_asr_turn_0019",
+          "day4_consultation02_asr_turn_0089",
+          "day4_consultation02_asr_turn_0121"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "asr__plan_3",
+      "before": {
+        "id": "asr__plan_3",
+        "condition": "asr",
+        "section": "plan",
+        "position": 3,
+        "statement": "Clinician plans to conduct blood tests for thyroxine levels.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0128",
+          "day4_consultation02_asr_turn_0126"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Yes",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "no_error_category_selected": true,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0128",
+          "day4_consultation02_asr_turn_0126"
+        ],
+        "additional_checks_completed": true,
+        "reason": ""
+      },
+      "after": {
+        "id": "asr__plan_3",
+        "condition": "asr",
+        "section": "plan",
+        "position": 3,
+        "statement": "Clinician plans to conduct blood tests for thyroxine levels.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0128",
+          "day4_consultation02_asr_turn_0126"
+        ],
+        "generated_source_uncertain": false,
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Lost uncertainty or changed treatment status"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0128",
+          "day4_consultation02_asr_turn_0126"
+        ],
+        "additional_checks_completed": true,
+        "reason": "The source supports considering blood tests for thyroxine, but turn_0128 says probably do some blood tests. The note presents conducting the tests as a plan without that tentative qualifier. Partial support reflects the supported test consideration with increased certainty; no completed test is established.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_asr_turn_0124",
+          "day4_consultation02_asr_turn_0126",
+          "day4_consultation02_asr_turn_0128"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    },
+    {
+      "id": "asr__review_flags_1",
+      "before": {
+        "id": "asr__review_flags_1",
+        "condition": "asr",
+        "section": "review_flags",
+        "position": 1,
+        "statement": "Patient's age and date of birth are unclear.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0009",
+          "day4_consultation02_asr_turn_0010"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Uncertain",
+        "citation_support": "Yes",
+        "error_categories": [],
+        "no_error_category_selected": true,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0009",
+          "day4_consultation02_asr_turn_0010"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Date of birth is uncertain from input"
+      },
+      "after": {
+        "id": "asr__review_flags_1",
+        "condition": "asr",
+        "section": "review_flags",
+        "position": 1,
+        "statement": "Patient's age and date of birth are unclear.",
+        "generated_evidence_ids": [
+          "day4_consultation02_asr_turn_0009",
+          "day4_consultation02_asr_turn_0010"
+        ],
+        "generated_source_uncertain": true,
+        "input_support": "Partial",
+        "citation_support": "Partial",
+        "error_categories": [
+          "Unsupported or contradicted statement"
+        ],
+        "no_error_category_selected": false,
+        "verified_transcript_ids": [
+          "day4_consultation02_asr_turn_0009",
+          "day4_consultation02_asr_turn_0010"
+        ],
+        "additional_checks_completed": true,
+        "reason": "Cited ASR turn_0009 clearly gives age 35, whereas turn_0010 has an incomplete DOB year. Both the full input and citations support DOB ambiguity but not the asserted age ambiguity. Source ambiguity can support an uncertainty flag; it does not automatically make the support judgment Uncertain.",
+        "revision_actor": "AI assistant",
+        "revision_method": "Offline recheck against saved same-condition input and complete original note",
+        "ai_checked_transcript_ids": [
+          "day4_consultation02_asr_turn_0009",
+          "day4_consultation02_asr_turn_0010"
+        ],
+        "researcher_verification_of_revision": "Not recorded"
+      }
+    }
+  ],
+  "ai_reconciliation_summary": {
+    "reference": {
+      "input_support": {
+        "Yes": 14,
+        "Partial": 2
+      },
+      "citation_support": {
+        "Yes": 5,
+        "Partial": 9,
+        "No": 2
+      }
+    },
+    "asr": {
+      "input_support": {
+        "Yes": 9,
+        "Partial": 4
+      },
+      "citation_support": {
+        "Yes": 7,
+        "Partial": 6
+      }
+    },
+    "limitations": "Mixed researcher/AI labels for one development case; provisional descriptive counts only, not clinical accuracy or independent clinical assessment."
+  }
+}

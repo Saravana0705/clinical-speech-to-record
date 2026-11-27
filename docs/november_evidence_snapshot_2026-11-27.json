@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-27",
+  "purpose": "Personal evidence snapshot, not independent clinical verification",
+  "asr_report_overall": {
+    "reference_words": 9893,
+    "substitutions": 356,
+    "deletions": 875,
+    "insertions": 66,
+    "errors": 1297,
+    "wer": 0.13110279995956736
+  },
+  "cer_report_overall": {
+    "reference_words": 9893,
+    "substitutions": 356,
+    "deletions": 875,
+    "insertions": 66,
+    "reference_characters": 38874,
+    "character_substitutions": 538,
+    "character_deletions": 2587,
+    "character_insertions": 296,
+    "word_errors": 1297,
+    "character_errors": 3421,
+    "wer": 0.13110279995956736,
+    "cer": 0.08800226372382569
+  },
+  "asr_report_policy_status": "provisional_development_timing_not_fully_reviewed",
+  "asr_cases": 12,
+  "latest_soap_batch": {
+    "expected_attempts": 14,
+    "attempts_preserved": 14,
+    "technical_passes": 13,
+    "technical_failures": 1
+  },
+  "fhir_synthetic_validation": {
+    "errors": 0,
+    "warnings": 0,
+    "information": 1,
+    "exit_code": 0
+  },
+  "review_scope": {
+    "day3_selected_checks": 12,
+    "day4_items": 29,
+    "day4_ai_changed_items": 9,
+    "day4_status": "completed_ai_assisted_reconciliation",
+    "full_24_note_semantic_review_complete": false
+  },
+  "source_file_sha256": {
+    "upload/asr_development_scoring_results_v1.zip": "5874553dc2de7698d748030c4c67ad3e8f7dbfc3c72800a1d7f0937d0089de59",
+    "upload/fhir_r4_synthetic_validation_v2_retry1.zip": "15de70528a5cb75ab411e8f0968020fd98004657247409dcab2824fcace69762",
+    "upload/soap_devcomplete_v3_results.zip": "e00cbe006cc1a859a7dd0b3c8a56a4a069b447be36139c8f777a3e7620b56902",
+    "upload/day3_focused_review_decisions_v1.json": "3d5472a5adaa7b158ade3850f7ee3c5757758153e1b49bc1da7216e02ca2e1c4",
+    "upload/day4_full_note_review_decisions_v1.json": "6e838d83a1141d0a46236bce057b83ddb9f5f1f0156ab355c73c9e6f7437f838",
+    "outputs/day4_full_note_review_decisions_v2.json": "000c5a064a0ea6654bd547112854d0d6247655781ffa1c9a75da02a198b2320a"
+  },
+  "literature_status": "Three papers committed by user; scheduled as covered; actual completion not confirmed in this record"
+}
