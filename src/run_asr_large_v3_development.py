@@ -95,7 +95,7 @@ def run_comparison(root,work):
     all_scores=[]
     spec=importlib.util.spec_from_file_location('fixed_scoring',root/'src/evaluate_asr_development.py')
     scoring=importlib.util.module_from_spec(spec);spec.loader.exec_module(scoring)
-    expected=read(root/'baseline_scores.json')
+    expected=read(root/'baseline_scores.json')['per_speaker']
     for case in CASES:
         ref,baseline=read(root/f'references/{case}.json'),read(root/f'baselines/{case}.json')
         for role in ROLES:
