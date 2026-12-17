@@ -1,0 +1,3 @@
+# Preserve exact executed experimental source bytes.
+*.py -text
+*.json -text
