@@ -18,3 +18,5 @@ results/
 
 # Editor settings
 .vscode/
+# Local provider contractual and account evidence
+docs/provider_evidence/
