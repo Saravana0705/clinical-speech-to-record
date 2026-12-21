@@ -1,0 +1,168 @@
+# Master Thesis — project tracker
+
+**Checkpoint:** 21 December 2026 | Month 3, expanded ASR development benchmark  
+**Purpose:** Private working reference and chat handover, not a submission-ready academic report.  
+**Next action:** Z.13 VibeVoice-ASR feasibility investigation.  
+**Owner:** Saravanakumar Andamuthuvallal (SRH Heidelberg, MSc Applied Data Science & Analytics).  
+**Supervisor:** Prof. Dr.-Ing. Binh Vu.  
+**Official deadline:** 15 March 2027; internal completion target 1 March 2027.  
+**Repository:** https://github.com/Saravana0705/clinical-speech-to-record (private; current remote HEAD not inspected).  
+**Local root:** `D:\2026\ADSA\12. Master Thesis\Project Code\clinical-speech-to-record`
+
+## 1. Authoritative sources and working rules
+
+- Signed `Master_Thesis_Expose_Signed(3).pdf` (identical SHA256 to the previously supplied signed copy), particularly pp. 5–6, 10–14. Treat this as the scope authority.
+- `ChatGPT-1. Project Work [Oct26-Nov26]-20261221-1817.md` and `ChatGPT-2. Project Work [Dec26]-20261221-1817.md`: detailed historical technical record; use latest explicit decisions rather than earlier superseded proposals. December export ends with MedASR evidence packaging; subsequent TranscribePsy2 and V4 work is in the current chat.
+- October and November AI-reference progress documents; professor email screenshots of 1–3 and 18–20 Dec; local terminal result `Pasted text(20261221-123715).txt` for V4 consolidation. These are not replacements for the actual submitted reports.
+- Repository paths in this tracker are historical records or local expected paths, not independently verified remote files. Latest current source snapshot is still needed for code changes. Keep raw conversations, emails, credentials, raw data, evidence archives and private reports out of Git unless specifically intended and authorized.
+- User writes supervisor reports and thesis personally; AI assists research understanding, technical implementation, review and private tracking. Every experimental claim must be grounded in evidence, not merely a successful execution.
+- Windows PowerShell, VS Code, Python 3.11 local virtual environment; Lenovo i5/16 GB RAM, no local GPU; Kaggle 30 GPU hours/week; target 25–30 study h/week subject to job commitments. ASR API expenditure ceiling €50 total. No new paid API experiments until open-model review and provider eligibility are addressed.
+- Give 4–5 related steps together where safe. Explicit filenames, manual download destination, checksums and local validation. Turn off GPU promptly after saving checkpoints and evidence. Avoid repeating validated experiments; retain failed configurations and separate corrective versions.
+
+## 2. Research scope (approved exposé)
+
+**Title:** From Clinical Speech to Structured Medical Records: Benchmarking ASR–LLM Pipelines for SOAP Note and FHIR R4 Generation.
+
+Pipeline: audio intake (upload/record) → ASR → normalized speaker-labelled transcript → clinical fact JSON with transcript provenance → draft SOAP → human review/edits/approve/reject with logs → bounded FHIR R4 document bundle and validation. Preserve intermediates and traceability. English public/synthetic consultations only; no real patient data, medical advice, diagnosis or replacement for professional review. Clinical reviewer access not guaranteed; independent clinical validation is not a required deliverable.
+
+| RQ | Required evidence |
+|---|---|
+| RQ1 ASR | WER, medical-term precision/recall, speaker-role accuracy, latency and cost; CER and timestamp diagnostics support comparison |
+| RQ2 LLM | Factual correctness, clinical completeness, structural/section quality; supported facts, omissions, unsupported additions, negation, attributes; ROUGE and semantic similarity supporting measures |
+| RQ3 Propagation | Reference transcript versus ASR transcript conditions on matched cases; quantify downstream change |
+| RQ4 Human review/FHIR | Edit types, distance, approval time/rejection; validated bounded document, mapping coverage and unsupported fields |
+| RQ5 Trade-offs | Local/open-weight vs API pipeline quality, privacy/processing location, latency, cost and compute |
+
+Two principal local/open and API configurations per component; third only if time and evidence justify. Expanded development ASR discovery is NOT the number of final pipeline configurations. Architecture-independent ASR choice (Whisper planned initially but not mandatory). Six principal downstream conditions proposed: reference, local-ASR, API-ASR transcripts × local/API LLM. Freeze model versions, prompts, selection and protocol before held-out evaluation. ACI-BENCH is a secondary text-to-note comparison, not an ASR dataset.
+
+## 3. Data and benchmark rules
+
+- PriMock57: 57 consultations, 114 role-separated recordings; 12 development consultations (24 recordings, ~3.4084 h); five pilot cases within development (not an extra disjoint split); 45 reserved evaluation cases untouched. `configs/primock57_split_v1.json` is the authoritative split.
+- Development cases: day1_consultation07/08/09, day2_consultation07/08, day3_consultation04/06, day4_consultation02/04, day5_consultation02/06/08.
+- Existing Kaggle private input `Kaggle_ASR_Development_V1`; prior root `/kaggle/input/datasets/sarav07/kaggle-asr-development-v1`; contains `asr_development_manifest.json`, `baseline_scores.json`, `audio/`. Verify current path, manifest and hashes; do not upload reserved cases. Earlier local bundle `../kaggle_asr_development_v1_bundle.zip` SHA256 `b711f3d10331e16ab48ffa04f5529714e6b0f0694b7ecf27e3ea80585ab8fe06`.
+- Primary clear-interval/spelling scoring: frozen reference interpretation, 9,893 retained words and 38,874 reference characters; ~40.46% annotated speaker time excluded, not percentage of total recording duration. Full transcript sensitivity: 16,446 reference words, 64,522 characters. Keep both; same normalization and reference sets, pooled errors instead of averaging case WER.
+- Separate doctor/patient tracks provide known role labels; this is NOT automatic diarization or doctor/patient inference. Z.17 dedicated mixed-audio experiment needed; speaker clustering and role assignment evaluated distinctly.
+- Record checkpoint/model revision, licence, decoding, chunk boundaries/overlap, timestamp provenance, hardware/dtype, runtime/RTF, memory, checksums, anomaly listening, evidence manifests. Never silently fabricate timestamps. Retain raw/native model evidence separately from common transcript conversion. Assess timestamp failures before using primary interval metrics. No final evaluation cases for prompt/model development.
+
+## 4. October–November work retained
+
+- October: dataset audit, split, small.en pilot, schemas and rubric, pilot fact/omission reviews, literature on PriMock57, ACI-BENCH and note evaluation. Pilot workbook corrections verified; use existing evidence rather than re-review blindly.
+- November: 12-case small.en baseline and evaluation, exploratory CPU/GPU small/medium comparisons on three cases, error analysis, SOAP experiments including Qwen prompt/grounding development, reference/ASR conditions and review rules. 24 SOAP outputs, 23 technical passes and one citation failure in the reported run; keep failure evidence. No final LLM superiority conclusion.
+- Synthetic FHIR mapping and corrected document validation succeeded with zero errors/warnings; reviewed-note export not completed. No deployed app or independent clinical validation claim.
+- Evidence: `docs/evaluation_protocol_development_november_v1.md`, `docs/november_evidence_index_2026-11-27.md`, `docs/review_evidence/`, `results/evaluation/soap_devcomplete_mixed_audit_v1/`, `examples/fhir_r4/soap_document_synthetic_v2.json`, `results/evaluation/fhir_r4_synthetic_v2_retry1/`. November progress report contains detailed provenance.
+
+## 5. December ASR status — nine verified configurations
+
+Percentages, pooled on identical 12-case/24-recording development set. V4 terminal full sensitivity analysis verified all 8 historical edit counts. No reserved cases scored. Values rounded; retain unrounded result CSVs for analysis.
+
+| Model (discovery ID) | Primary WER | Primary CER | Full WER | Full CER | Decision at this checkpoint |
+|---|---:|---:|---:|---:|---|
+| Whisper small.en (B01/B0) | 13.11 | 8.80 | 16.22 | 11.29 | Historical baseline |
+| Whisper large-v3 (O01/O1) | 12.67 | 8.84 | 14.32 | 10.21 | Corrective V3 configuration; earlier severe repetition documented |
+| Parakeet TDT 0.6B V2 (O02/O2) | 12.96 | 8.80 | 15.20 | 10.52 | Chunked FP32 corrective development configuration |
+| Qwen3-ASR 1.7B (O03/O3) | 11.18 | 7.32 | 11.78 | 7.79 | Retain; timestamp caveats |
+| Cohere Transcribe 2 (O18) | 4.97 | 3.34 | 8.36 | 6.00 | Provisional lexical leader only |
+| Cohere Transcribe 2 Nano (O19) | 6.69 | 4.83 | 10.53 | 7.87 | Competitive lightweight alternative |
+| Google MedASR (O06) | 47.38 | 34.95 | 51.85 | 38.89 | Retain comparison; tested CPU FP32 CTC-derived configuration not advance |
+| TranscribePsy2 0.6B (O22) | 6.44 | 4.39 | 9.32 | 6.71 | Retain competitive candidate; native timestamp structural pass, targeted listening supportive |
+| Granite Speech 5.0 470M TurboCTC (O21) | 13.49 | 8.82 | 17.09 | 11.89 | CPU-feasible; timestamp limitations; not prioritized for final selection |
+
+- MedASR evidence archive `medasr_development_evidence_v1_COMPLETE.zip`, SHA256 `a9af2350d8f2241746904c9275fda8b09c534e75ec734ad342d96d6e40a178d3`, manifest 136 files, 12 common transcripts, validated 0 errors. 129 long-duration warnings; max 133.68s. Do not generalize to other decoding or language-model configurations. Findings `docs/asr_medasr_development_findings_v1.md`.
+- TranscribePsy2: recovered from repeated kernel crashes using checkpointed isolated workers; 80 chunks, 16 reused; archive `transcribepsy2_development_evidence_v1_COMPLETE.zip`, 206 manifest evidence files, 24 structurally valid recordings. 16,735 timestamp items, 0 invalid/out of bounds/nonmonotonic; 5 zero-duration, 4 overlapping, 2 >2s. User listened to four feasibility audios and six targeted anomaly audios; no obvious repetition, boundary loss or inflated word duration observed. This is limited targeted review, not exhaustive alignment accuracy. Findings `docs/asr_transcribepsy2_development_findings_v1.md`.
+- V4 interim consolidation: 192 model-recording pairs; 96 model-case pairs; full sensitivity and historical regression 8/8 pass; statistics 56 pairwise comparisons and 16 summaries; runtime/timestamp export 192/192 pass; 17 charts in PNG and SVG (34 files) plus manifest. `results/evaluation/asr_open_model_comparison_v4/`; scripts `src/evaluate_asr_full_transcript_v4.py`, `src/analyze_asr_development_statistics_v4.py`, `src/analyze_asr_runtime_and_timestamps_v4.py`, `src/plot_asr_open_model_comparison_v4.py`. This is interim, do NOT call Z.15 final or select a winner yet. Check Git status before committing; no need to redo these results until more candidates qualify.
+
+## 6. Expanded discovery list and exact remaining queue
+
+December 19 discovery list: 28 configurations, B01 plus O01–O27. Discovery is not equivalent to verified benchmark inclusion. Record release/revision, architecture, size, licence (open-source vs restricted/open-weight), comparable published metrics with dataset, clinical evidence, long-form/timestamp/diarization support, compute, feasibility, decision and source. Published cross-dataset WER is not a fair single ranking. Check latest `docs/asr_system_landscape_working_v2.md`, `docs/asr_candidate_selection_v1.md`, `docs/asr_benchmark_protocol_v1.md` and any expanded matrix in repo. Some paths may have moved.
+
+| ID | Discovery candidate / status |
+|---|---|
+| B01, O01–O03 | Completed above |
+| O04 Qwen3-ASR 0.6B | Tested configurations excluded for inconsistent timestamps; configuration-specific |
+| O05 VibeVoice-ASR | Z.13 pending; memory, long audio, timestamp + speaker feasibility gates |
+| O06 MedASR | Completed; not advance tested configuration |
+| O07 Canary-Qwen 2.5B | Z.14 pending; ASR mode only, timestamp feasibility |
+| O08 Cohere Transcribe March 2026 | Survey, distinguish from O18/O19 |
+| O09 Granite Speech 4.1 | Survey |
+| O10 Voxtral Mini | Survey |
+| O11 Nemotron ASR | Survey |
+| O12 Omnilingual ASR | Survey |
+| O13 MOSS-Transcribe-Diarize | Survey |
+| O14/O15 ARK-ASR 3B/0.6B | Conditional, primary-source verification pending; not guaranteed full experiment |
+| O16 Parakeet v3 | Survey; do not confuse notebook development v3 with v3 model |
+| O17 Whisper large-v3-turbo | Survey |
+| O18/O19 | Completed above |
+| O20 Granite Speech 5.0 2B | Survey/high priority historically; exact assessment to confirm, not automatic next experiment |
+| O21 Granite Speech 5.0 470M TurboCTC | Z.12 NEXT, exact HF ID `ibm-granite/granite-speech-5.0-470m-turboctc` | Completed |
+| O22 TranscribePsy2 0.6B | Z.11 completed |
+| O23 LFM3-Audio-2B | Survey |
+| O24 MOSS-Transcribe-preview-2B | Survey |
+| O25 Canary 1B Flash | Survey |
+| O26 Phi-4-multimodal-instruct | Survey |
+| O27 Zipformer XL 290M | Survey |
+
+| Task | Completion condition |
+|---|---|
+| Z.12 Granite TurboCTC | Model/licence/revision, isolated smoke, timestamp strategy (validate BPE-CTC alignment), longest recordings, conditional 12-case run, audit and evidence | Completed |
+| Z.13 VibeVoice-ASR | Essential architecture and memory/long audio check; conditional benchmark, or defensible feasibility exclusion; useful speaker-role evidence |
+| Z.14 Canary-Qwen | ASR-only mode, timestamp feasibility; conditional benchmark/exclusion |
+| Conditional ARK/O20 | Resolve research matrix gaps; justify whether worth adding experimental runs versus timeline |
+| Z.15 Expanded consolidation | Final development comparison: both policies, paired uncertainty, runtime/timestamp quality, charts, regression checks |
+| Z.16 Clinical terminology/error evaluation | Fixed reference term protocol, precision/recall/F1, clinical error categories (medication, dose, negation, symptoms, attributes, hallucinations/omissions); consider MC-WER/CBERTScore only after methodological suitability check; not claim already implemented |
+| Z.17 Speaker attribution | Bounded mixed-audio experiment separate from role-separated transcription; distinguish diarization vs role recognition |
+| Z.18 Selection | Document criteria, evidence, limitations and open-model decision; resume eligible API development after open research complete, then choose API configuration; freeze before reserved evaluation |
+
+Granite preflight source: https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc and https://huggingface.co/docs/transformers/main/model_doc/granite_speech5 . Current model card describes ~470M encoder-only CTC using BPE, Apache 2.0 weights, 80 ms frame granularity; documents `audio.cpp` word offsets as one inference route. Do not assume Python pipeline returns correct word timestamps. Prefer official checkpoint/inference; timestamp conversion needs separate validation. New proposed notebook `Clinical-ASR-Granite-TurboCTC-Development-V1`, CPU preflight first; final hardware/backend/dtype and chunking not frozen. Detailed reading postponed to report preparation, but essential source checks precede experiments.
+
+## 7. Commercial ASR status and restrictions
+
+Synthetic feasibility already performed (not PriMock57 development comparison): Deepgram Nova-3 Medical 2.55% synthetic WER, Azure MAI-Transcribe-2.5 5.85%, Google Chirp 3 21.22% with serious repetition/timestamp anomalies; tested Google configuration proposed excluded. These synthetic WER values MUST NOT be compared to PriMock57 development values. Deepgram primary and Azure secondary were provisional; not final selection. Google technical investigation completed; billing/closure documentation and actual spend need verify in repository. API development paused after professor feedback; eligibility/retention/processing terms and actual budget remain to be verified before sending any data. Public data does not equal formal institutional clearance or provider approval. Retain paid feasibility evidence. Max €50 ASR APIs total. Final API component remains in approved thesis scope.
+
+## 8. Professor communication (verified screenshots)
+
+- 1 December 21:44: second progress report sent.
+- 2 December 11:07: professor questioned lack of state-of-the-art systems comparison and research findings; requested broad solution survey, performance on common data, best-for-use-case conclusion, research/finding/decision rather than code execution alone.
+- 3 December 13:24: user replied that initial model was hardware-driven baseline, not a selected winner; promised clearer system comparisons, findings, decisions and faster benchmarking.
+- 18 December: user sent clarification on API benchmarking; professor noted public dataset and explicitly requested broader recent open-source investigation before paid services, four models insufficient. Do not interpret as blanket data transfer approval.
+- 20 December 18:04: user acknowledged feedback; committed to exploring more recent competitive models (considered releases since 2025) and explaining model selection reasons, research, findings and decision in upcoming monthly report. No reply received as of 21 December. No need to assume approval/disapproval. Do not send further communication without user instruction. December report should explicitly address both feedback rounds with source-linked matrix, common dataset results, feasibility/exclusions, clinical evaluation progress and justified decisions; acknowledge remaining work honestly. User authors formal text personally.
+
+## 9. Schedule and completion gates
+
+Original signed Gantt (p. 14): Oct–mid Nov research/dataset; Nov–mid Dec prototype; mid Nov–end Dec ASR; mid Dec–end Jan SOAP/JSON & LLM; mid Jan–mid Feb review/FHIR; Feb evaluation; mid Jan–Feb writing; 1–15 Mar revision/submission. Original detailed plan aimed main experiments by Jan 31 and draft around Feb 20. Internal Mar 1 target remains.
+
+December 19 proposed recovery schedule (not supervisor-approved): Dec 20 expanded matrix; Dec 24 additional open experiments; Dec 28 clinical and speaker evaluation; Dec 31 target ASR selection/progress report; Jan 15 LLM development benchmark; Jan 31 application/pipeline; Feb 15 final evaluation/FHIR; Feb 28 complete draft; Mar 15 submission. Earlier Dec 19 draft allowed Jan 1–4 open selection and Jan 3–6 eligible API resumption. These are planning targets, not guarantees; reconcile at milestones, overlap LLM preparation/prototype as necessary rather than letting ASR consume all January. Do not remove scope silently.
+
+| Remaining component | Required completion |
+|---|---|
+| ASR | Z.12–18 above, API decision, freeze protocol; no held-out use yet |
+| LLM | Source-linked local/API survey, justify comparable candidates, reuse November schema/prompts and evaluate reference/ASR conditions; freeze versions and prompts |
+| Extraction and SOAP | Clinical JSON provenance, structured validation, reference/ASR stage-aware factual/omission/negation/review metrics; use ACI-BENCH secondary comparison with proper boundaries |
+| Web prototype | Audio intake, transcript views, extraction and SOAP, correction UI, approve/reject, changes + timing, export and evidence persistence |
+| FHIR | Map approved note only to bounded FHIR R4 bundle, validate actual generated approved outputs; measure mapping coverage/unsupported fields and validator pass rate |
+| Final evaluation | Fixed reserved set after protocol freeze; assess feasibility/manual review workload explicitly; no leakage; pipeline comparison and error propagation |
+| Writing | User's own methodology/results/discussion, references, limitations, conclusions per five RQs; prepare reproducibility instructions/demo/viva; submit by 15 March |
+
+## 10. Handover and maintenance
+
+After each milestone append date, task ID, exact configuration, dataset split, evidence paths/hash, quantitative results, technical/clinical limitations, decision and rationale, remaining tasks, resource usage and next action. Use Git commit ID only when user reports it. Keep tracker current, not a substitute for raw evidence or research matrix. At chat transfer provide this tracker + latest source ZIP and relevant results, not every notebook. Do not claim a repo commit, GPU run or upload was performed if only instructed.
+
+**Current next step:** Z.13
+
+### 21 December 2026 — Z.12 Granite TurboCTC completed
+
+- Nine ASR configurations now independently benchmarked.
+- Granite primary WER/CER: 13.4944% / 8.8234%.
+- Granite full WER/CER: 17.0862% / 11.8905%.
+- CPU FP32 inference: 1,691.64 seconds for 12,270.18 seconds of audio.
+- Real-time factor: 0.1379 on Kaggle CPU.
+- Timestamp quality limitation: 84.11% single-frame words.
+- One confirmed boundary duplication; one uncertain long numerical span.
+- No-speech reconstruction correction and regression validation passed.
+- Evidence manifest: 533/533 files validated.
+- Historical baseline scoring regression: 24/24 PASS.
+- No reserved evaluation cases used.
+- Decision: retain in benchmark; do not prioritize tested configuration.
+- Findings: docs/asr_granite_turboctc_development_findings_v1.md
+- V4 remains the eight-configuration interim consolidation.
+- Updated nine-model consolidation deferred until Z.15.
+- Next: Z.13 VibeVoice-ASR, then Z.14 Canary-Qwen.
