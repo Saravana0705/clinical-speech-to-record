@@ -166,3 +166,27 @@ After each milestone append date, task ID, exact configuration, dataset split, e
 - V4 remains the eight-configuration interim consolidation.
 - Updated nine-model consolidation deferred until Z.15.
 - Next: Z.13 VibeVoice-ASR, then Z.14 Canary-Qwen.
+
+### Z.13 – VibeVoice-ASR feasibility
+
+Status: COMPLETE – Not advanced to full development benchmarking.
+
+Date: 22 December 2026
+
+- Dual-T4 BF16 inference demonstrated.
+- FP16 numerical instability identified.
+- EOS configuration corrected.
+- Short-audio transcription demonstrated.
+- Segment timestamp alignment limitations identified.
+- Full doctor recording structurally validated.
+- Full patient recording exhibited malformed JSON,
+  invalid timestamps and repeated content.
+- Mixed-audio transcription and speaker attribution
+  were reasonably consistent initially but degraded
+  after approximately 40 seconds.
+- No WER/CER benchmark result assigned.
+- Final execution evidence and findings preserved.
+- Reserved evaluation consultations remain untouched.
+
+Next action: Z.14 – Canary-Qwen feasibility investigation.
+
