@@ -1,8 +1,8 @@
 # Master Thesis — project tracker
 
-**Checkpoint:** 21 December 2026 | Month 3, expanded ASR development benchmark  
+**Checkpoint:** 22 December 2026 | Month 3, expanded ASR development benchmark
 **Purpose:** Private working reference and chat handover, not a submission-ready academic report.  
-**Next action:** Z.13 VibeVoice-ASR feasibility investigation.  
+**Next action:** Z.15 Consolidated open-model comparison.
 **Owner:** Saravanakumar Andamuthuvallal (SRH Heidelberg, MSc Applied Data Science & Analytics).  
 **Supervisor:** Prof. Dr.-Ing. Binh Vu.  
 **Official deadline:** 15 March 2027; internal completion target 1 March 2027.  
@@ -51,9 +51,9 @@ Two principal local/open and API configurations per component; third only if tim
 - Synthetic FHIR mapping and corrected document validation succeeded with zero errors/warnings; reviewed-note export not completed. No deployed app or independent clinical validation claim.
 - Evidence: `docs/evaluation_protocol_development_november_v1.md`, `docs/november_evidence_index_2026-11-27.md`, `docs/review_evidence/`, `results/evaluation/soap_devcomplete_mixed_audit_v1/`, `examples/fhir_r4/soap_document_synthetic_v2.json`, `results/evaluation/fhir_r4_synthetic_v2_retry1/`. November progress report contains detailed provenance.
 
-## 5. December ASR status — nine verified configurations
+## 5. December ASR status — ten full-transcript configurations
 
-Percentages, pooled on identical 12-case/24-recording development set. V4 terminal full sensitivity analysis verified all 8 historical edit counts. No reserved cases scored. Values rounded; retain unrounded result CSVs for analysis.
+Percentages, pooled on identical 12-case/24-recording development set. Nine configurations have primary clear-interval results; ten have supplementary full-transcript results. V4 terminal full sensitivity analysis verified all 8 historical edit counts. No reserved cases scored. Values rounded; retain unrounded result CSVs for analysis.
 
 | Model (discovery ID) | Primary WER | Primary CER | Full WER | Full CER | Decision at this checkpoint |
 |---|---:|---:|---:|---:|---|
@@ -66,6 +66,7 @@ Percentages, pooled on identical 12-case/24-recording development set. V4 termin
 | Google MedASR (O06) | 47.38 | 34.95 | 51.85 | 38.89 | Retain comparison; tested CPU FP32 CTC-derived configuration not advance |
 | TranscribePsy2 0.6B (O22) | 6.44 | 4.39 | 9.32 | 6.71 | Retain competitive candidate; native timestamp structural pass, targeted listening supportive |
 | Granite Speech 5.0 470M TurboCTC (O21) | 13.49 | 8.82 | 17.09 | 11.89 | CPU-feasible; timestamp limitations; not prioritized for final selection |
+| Canary-Qwen 2.5B (O07) | N/A | N/A | 14.02 | 9.81 | Supplementary benchmark only; unsupported repetition and lack of word timestamps; not prioritized |
 
 - MedASR evidence archive `medasr_development_evidence_v1_COMPLETE.zip`, SHA256 `a9af2350d8f2241746904c9275fda8b09c534e75ec734ad342d96d6e40a178d3`, manifest 136 files, 12 common transcripts, validated 0 errors. 129 long-duration warnings; max 133.68s. Do not generalize to other decoding or language-model configurations. Findings `docs/asr_medasr_development_findings_v1.md`.
 - TranscribePsy2: recovered from repeated kernel crashes using checkpointed isolated workers; 80 chunks, 16 reused; archive `transcribepsy2_development_evidence_v1_COMPLETE.zip`, 206 manifest evidence files, 24 structurally valid recordings. 16,735 timestamp items, 0 invalid/out of bounds/nonmonotonic; 5 zero-duration, 4 overlapping, 2 >2s. User listened to four feasibility audios and six targeted anomaly audios; no obvious repetition, boundary loss or inflated word duration observed. This is limited targeted review, not exhaustive alignment accuracy. Findings `docs/asr_transcribepsy2_development_findings_v1.md`.
@@ -79,9 +80,9 @@ December 19 discovery list: 28 configurations, B01 plus O01–O27. Discovery is 
 |---|---|
 | B01, O01–O03 | Completed above |
 | O04 Qwen3-ASR 0.6B | Tested configurations excluded for inconsistent timestamps; configuration-specific |
-| O05 VibeVoice-ASR | Z.13 pending; memory, long audio, timestamp + speaker feasibility gates |
+| O05 VibeVoice-ASR | Z.13 completed; feasibility investigation only; not advanced under tested configuration |
 | O06 MedASR | Completed; not advance tested configuration |
-| O07 Canary-Qwen 2.5B | Z.14 pending; ASR mode only, timestamp feasibility |
+| O07 Canary-Qwen 2.5B | Z.14 completed; full-transcript benchmark only; not prioritized |
 | O08 Cohere Transcribe March 2026 | Survey, distinguish from O18/O19 |
 | O09 Granite Speech 4.1 | Survey |
 | O10 Voxtral Mini | Survey |
@@ -93,7 +94,7 @@ December 19 discovery list: 28 configurations, B01 plus O01–O27. Discovery is 
 | O17 Whisper large-v3-turbo | Survey |
 | O18/O19 | Completed above |
 | O20 Granite Speech 5.0 2B | Survey/high priority historically; exact assessment to confirm, not automatic next experiment |
-| O21 Granite Speech 5.0 470M TurboCTC | Z.12 NEXT, exact HF ID `ibm-granite/granite-speech-5.0-470m-turboctc` | Completed |
+| O21 Granite Speech 5.0 470M TurboCTC | Z.12 completed |
 | O22 TranscribePsy2 0.6B | Z.11 completed |
 | O23 LFM3-Audio-2B | Survey |
 | O24 MOSS-Transcribe-preview-2B | Survey |
@@ -104,8 +105,8 @@ December 19 discovery list: 28 configurations, B01 plus O01–O27. Discovery is 
 | Task | Completion condition |
 |---|---|
 | Z.12 Granite TurboCTC | Model/licence/revision, isolated smoke, timestamp strategy (validate BPE-CTC alignment), longest recordings, conditional 12-case run, audit and evidence | Completed |
-| Z.13 VibeVoice-ASR | Essential architecture and memory/long audio check; conditional benchmark, or defensible feasibility exclusion; useful speaker-role evidence |
-| Z.14 Canary-Qwen | ASR-only mode, timestamp feasibility; conditional benchmark/exclusion |
+| Z.13 VibeVoice-ASR | Completed — feasibility evidence preserved; not advanced to full development benchmark |
+| Z.14 Canary-Qwen | Completed — full development execution and supplementary WER/CER evaluation; no primary timestamp-dependent scores |
 | Conditional ARK/O20 | Resolve research matrix gaps; justify whether worth adding experimental runs versus timeline |
 | Z.15 Expanded consolidation | Final development comparison: both policies, paired uncertainty, runtime/timestamp quality, charts, regression checks |
 | Z.16 Clinical terminology/error evaluation | Fixed reference term protocol, precision/recall/F1, clinical error categories (medication, dose, negation, symptoms, attributes, hallucinations/omissions); consider MC-WER/CBERTScore only after methodological suitability check; not claim already implemented |
@@ -146,7 +147,7 @@ December 19 proposed recovery schedule (not supervisor-approved): Dec 20 expande
 
 After each milestone append date, task ID, exact configuration, dataset split, evidence paths/hash, quantitative results, technical/clinical limitations, decision and rationale, remaining tasks, resource usage and next action. Use Git commit ID only when user reports it. Keep tracker current, not a substitute for raw evidence or research matrix. At chat transfer provide this tracker + latest source ZIP and relevant results, not every notebook. Do not claim a repo commit, GPU run or upload was performed if only instructed.
 
-**Current next step:** Z.13
+**Current next step:** Z.15
 
 ### 21 December 2026 — Z.12 Granite TurboCTC completed
 
@@ -190,3 +191,57 @@ Date: 22 December 2026
 
 Next action: Z.14 – Canary-Qwen feasibility investigation.
 
+### 22 December 2026 — Z.14 Canary-Qwen completed
+
+- Discovery ID: O07.
+- Model: nvidia/canary-qwen-2.5b.
+- Revision: b1469e1bba1cfe140205529c79c434ca47180960.
+- Experiment: canary_qwen_2_5b_gpu_fp32_chunked_dev_v1.
+- NeMo 3.1.0; Transformers 5.18.0; FP32; single T4 inference.
+- 30-second chunks without overlap; greedy generation;
+  maximum 256 new tokens.
+- 12 development consultations; 24 recordings; 420 chunks.
+- 16 reused chunks; six empty transcription chunks.
+- Total audio duration: 12270.18 seconds.
+- Total inference time: 1197.4673 seconds.
+- RTF: 0.097592.
+- Peak GPU allocation: 9.745 GiB.
+- One confirmed unsupported repetitive generation anomaly
+  in day5_consultation06 patient, 570–600 seconds.
+- Raw anomalous transcription retained.
+- No manual transcript corrections or excluded recordings.
+- Archive payload integrity: 471/471 PASS.
+- Archive: canary_qwen_development_execution_v1_COMPLETE.zip.
+- Archive SHA256:
+  d92abb14263d0309b8c2916cd944795bbd76630de63b7a77635c3b6954108cf0.
+- Executed notebook:
+  notebooks/Kaggle_ASR_Canary_Qwen_Development_V1_Executed.ipynb.
+- Full-transcript WER: 14.0216466%.
+- Full-transcript CER: 9.8075075%.
+- Word errors: 2306; reference words: 16446.
+- Character errors: 6328; reference characters: 64522.
+- Doctor WER/CER: 10.4011% / 7.0923%.
+- Patient WER/CER: 19.4614% / 14.2408%.
+- Historical baseline edit-count regression: PASS.
+- WER improvement over Whisper small.en: 2.2011 pp.
+- Relative WER reduction: 13.5682%.
+- Primary clear-interval WER/CER: N/A.
+- No reserved evaluation cases used.
+- Evaluation script:
+  src/evaluate_asr_canary_qwen_development_v1.py.
+- Evaluation evidence:
+  results/evaluation/asr_canary_qwen_development_v1/.
+- Findings:
+  docs/asr_canary_qwen_development_findings_v1.md.
+- Decision: retain supplementary benchmark results;
+  do not prioritize the tested configuration.
+- Nine configurations now have primary clear-interval
+  results; ten have supplementary full-transcript results.
+- V4 remains the historical eight-configuration interim
+  consolidation; preserve it unchanged.
+- Kaggle GPU session stopped.
+
+Next action: Z.15 — consolidated open-model comparison.
+Resolve remaining discovery-matrix gaps and justify further
+experimental inclusion or exclusion before finalizing the
+open-model development shortlist.
