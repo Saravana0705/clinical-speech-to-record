@@ -2,7 +2,7 @@
 
 **Checkpoint:** 22 December 2026 | Month 3, expanded ASR development benchmark
 **Purpose:** Private working reference and chat handover, not a submission-ready academic report.  
-**Next action:** Z.15 Consolidated open-model comparison.
+**Next action:** Z.15 — resolve bounded Canary 1B V2 feasibility decision, followed by Z.16 clinical error evaluation.
 **Owner:** Saravanakumar Andamuthuvallal (SRH Heidelberg, MSc Applied Data Science & Analytics).  
 **Supervisor:** Prof. Dr.-Ing. Binh Vu.  
 **Official deadline:** 15 March 2027; internal completion target 1 March 2027.  
@@ -245,3 +245,28 @@ Next action: Z.15 — consolidated open-model comparison.
 Resolve remaining discovery-matrix gaps and justify further
 experimental inclusion or exclusion before finalizing the
 open-model development shortlist.
+
+
+### 23 December 2026 — V5 consolidation and landscape checkpoint
+
+- 29 ASR discovery entries; 28 metadata PASS,
+  one checkpoint identity REVIEW, zero retrieval errors.
+- 26 repositories created during 2025-2026.
+- V5: nine primary and ten full-transcript configurations.
+- All historical scoring and runtime regression checks PASS.
+- 81 pairwise statistical comparisons PASS.
+- 240 runtime and 216 timestamp recording comparisons PASS.
+- 19 PNG and 19 SVG charts; corrections and hash checks PASS.
+- Cohere Transcribe 2 lexical leader; Nano and TranscribePsy2
+  remain competitive candidates.
+- No final model selection frozen.
+- O13 MOSS-Transcribe-Diarize retained for Z.17.
+- O28 Canary 1B V2 retained for a bounded feasibility decision.
+- Other candidates deferred with documented screening rationale.
+- No reserved evaluation cases used.
+- V4 preserved unchanged.
+- Findings: docs/asr_open_model_comparison_findings_v5.md.
+- Landscape: docs/asr_system_landscape_working_v3.md.
+- Metadata: docs/asr_open_model_metadata_v3.csv.
+- Evidence: results/evaluation/asr_open_model_comparison_v5/.
+- Next: resolve remaining feasibility decision, then Z.16.
