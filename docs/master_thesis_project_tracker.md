@@ -1,8 +1,8 @@
 # Master Thesis — project tracker
 
-**Checkpoint:** 22 December 2026 | Month 3, expanded ASR development benchmark
+**Checkpoint:** 24 December 2026 | Month 3, expanded ASR development benchmark
 **Purpose:** Private working reference and chat handover, not a submission-ready academic report.  
-**Next action:** Z.15 — resolve bounded Canary 1B V2 feasibility decision, followed by Z.16 clinical error evaluation.
+**Next action:** Z.16 — Clinical terminology and clinical ASR error evaluation.
 **Owner:** Saravanakumar Andamuthuvallal (SRH Heidelberg, MSc Applied Data Science & Analytics).  
 **Supervisor:** Prof. Dr.-Ing. Binh Vu.  
 **Official deadline:** 15 March 2027; internal completion target 1 March 2027.  
@@ -270,3 +270,48 @@ open-model development shortlist.
 - Metadata: docs/asr_open_model_metadata_v3.csv.
 - Evidence: results/evaluation/asr_open_model_comparison_v5/.
 - Next: resolve remaining feasibility decision, then Z.16.
+
+
+### 24 December 2026 - Z.15.7 Canary 1B V2 completed
+
+- Discovery ID: O28.
+- Experiment: canary_1b_v2_gpu_fp32_feasibility_v1.
+- NeMo 3.1.0; single Tesla T4; FP32.
+- Shortest and longest development consultations tested.
+- Two consultations; four full recordings.
+- Total audio duration: 2173.68 seconds.
+- Total inference time: 123.2253 seconds.
+- RTF: 0.05669.
+- Peak recorded GPU allocation: 8.2313 GiB.
+- Native word timestamps: 3051.
+- Invalid and out-of-bounds timestamps: 0.
+- Zero-duration words: 113.
+- Timed-word text consistency: 4/4 PASS.
+- Feasibility WER/CER: 22.5250% / 17.1229%.
+- Predefined WER threshold: 16.9561%.
+- Ranking: 9/11 on identical four-recording subset.
+- Confirmed unsupported repetitive generation:
+  day1_consultation07 patient, approximately 80.72-106.64s.
+- Manual review: 3 accepted anomalies, 1 confirmed failure.
+- Evidence archive integrity: 13/13 PASS.
+- No manual transcript corrections.
+- No reserved evaluation cases used.
+- Full development benchmark not performed.
+- Decision: retain feasibility evidence; do not advance.
+- Findings: docs/asr_canary_v2_feasibility_findings_v1.md.
+- Feasibility scoring:
+  results/evaluation/asr_canary_v2_feasibility_v1/.
+- Kaggle GPU session no longer required.
+
+### Open-model lexical benchmarking closure
+
+- Ten configurations with complete full-transcript results.
+- Nine configurations with primary clear-interval results.
+- Additional feasibility-only investigations documented.
+- V5 remains the consolidated development benchmark.
+- No additional open-model lexical experiments planned.
+- Expected quantitative total after eligible commercial API
+  benchmarking: approximately 13-14 configurations.
+- Speaker attribution and diarization remain separate tasks.
+
+Next action: Z.16 - Clinical terminology and clinical ASR error evaluation.

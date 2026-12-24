@@ -100,3 +100,25 @@ Repositories created in 2025-2026: 26/29 (89.66%).
 - 28 metadata PASS, 1 identity REVIEW, 0 retrieval errors.
 
 This document records research screening, not final model selection.
+
+
+### 24 December 2026 - O28 investigation closure
+
+- Model: NVIDIA Canary 1B V2.
+- Bounded feasibility investigation completed.
+- Four full development recordings processed successfully.
+- Native word timestamps available.
+- Feasibility WER/CER: 22.5250% / 17.1229%.
+- Predefined WER competitiveness threshold: 16.9561%.
+- Accuracy criterion: FAIL.
+- One confirmed unsupported repetitive generation anomaly.
+- Decision: Not advanced to full development benchmarking.
+- Findings: docs/asr_canary_v2_feasibility_findings_v1.md.
+
+The historical V5 full-development comparison remains unchanged.
+
+Ten configurations have complete supplementary full-transcript
+development results, of which nine have primary clear-interval
+results. Canary 1B V2 remains a feasibility-only investigation.
+
+No further open-model lexical benchmarking is currently planned.
