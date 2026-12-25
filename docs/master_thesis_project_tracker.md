@@ -377,3 +377,20 @@ Immediate next working priority:
 Protect December schedule: no expansion of open-model
 lexical benchmarking or exhaustive clinical annotation
 unless a specific research requirement justifies it.
+
+### 25 December 2026 - External Omi medical ASR benchmark
+
+- Official scorer pinned and executed locally.
+- 10 ASR configurations and 240 recording evaluations completed.
+- Historical lexical regression: 240/240 PASS.
+- Official scoring interfaces and leaderboard regression: PASS.
+- Reference counts: 16474 words, 797 medical occurrences,
+  42 named drugs and 10 scored medication quantities.
+- Cohere Transcribe 2.0: WER 6.9686%, M-WER 5.7716%.
+- Qwen3-ASR: lowest named-drug error rate, 35.7143%.
+- Detailed diagnostic results and four figures preserved.
+- No ASR inference repeated.
+- No reserved evaluation cases accessed.
+- Findings: docs/asr_omi_medical_development_findings_v1.md.
+
+Next action: MedCAT ontology-based medical concept evaluation.
