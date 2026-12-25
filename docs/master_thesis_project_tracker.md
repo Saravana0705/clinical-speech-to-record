@@ -1,8 +1,8 @@
 # Master Thesis — project tracker
 
-**Checkpoint:** 24 December 2026 | Month 3, expanded ASR development benchmark
+**Checkpoint:** 25 December 2026 | Month 3, clinical ASR span evaluation completed
 **Purpose:** Private working reference and chat handover, not a submission-ready academic report.  
-**Next action:** Z.16 — Clinical terminology and clinical ASR error evaluation.
+**Next action:** Resume clinical JSON and SOAP generation; prepare local/API LLM benchmark.
 **Owner:** Saravanakumar Andamuthuvallal (SRH Heidelberg, MSc Applied Data Science & Analytics).  
 **Supervisor:** Prof. Dr.-Ing. Binh Vu.  
 **Official deadline:** 15 March 2027; internal completion target 1 March 2027.  
@@ -107,9 +107,9 @@ December 19 discovery list: 28 configurations, B01 plus O01–O27. Discovery is 
 | Z.12 Granite TurboCTC | Model/licence/revision, isolated smoke, timestamp strategy (validate BPE-CTC alignment), longest recordings, conditional 12-case run, audit and evidence | Completed |
 | Z.13 VibeVoice-ASR | Completed — feasibility evidence preserved; not advanced to full development benchmark |
 | Z.14 Canary-Qwen | Completed — full development execution and supplementary WER/CER evaluation; no primary timestamp-dependent scores |
-| Conditional ARK/O20 | Resolve research matrix gaps; justify whether worth adding experimental runs versus timeline |
-| Z.15 Expanded consolidation | Final development comparison: both policies, paired uncertainty, runtime/timestamp quality, charts, regression checks |
-| Z.16 Clinical terminology/error evaluation | Fixed reference term protocol, precision/recall/F1, clinical error categories (medication, dose, negation, symptoms, attributes, hallucinations/omissions); consider MC-WER/CBERTScore only after methodological suitability check; not claim already implemented |
+| Conditional ARK/O20 | Deferred after discovery screening and timeline review; no additional open-model lexical experiments planned |
+| Z.15 Expanded consolidation | Completed - V5 development consolidation and bounded Canary 1B V2 feasibility decision |
+| Z.16 Clinical terminology/error evaluation | Development clinical span analysis completed on three consultations; 10 models, 253 spans; medical-term precision/recall/F1 remain separate evaluation requirements |
 | Z.17 Speaker attribution | Bounded mixed-audio experiment separate from role-separated transcription; distinguish diarization vs role recognition |
 | Z.18 Selection | Document criteria, evidence, limitations and open-model decision; resume eligible API development after open research complete, then choose API configuration; freeze before reserved evaluation |
 
@@ -147,7 +147,7 @@ December 19 proposed recovery schedule (not supervisor-approved): Dec 20 expande
 
 After each milestone append date, task ID, exact configuration, dataset split, evidence paths/hash, quantitative results, technical/clinical limitations, decision and rationale, remaining tasks, resource usage and next action. Use Git commit ID only when user reports it. Keep tracker current, not a substitute for raw evidence or research matrix. At chat transfer provide this tracker + latest source ZIP and relevant results, not every notebook. Do not claim a repo commit, GPU run or upload was performed if only instructed.
 
-**Current next step:** Z.15
+**Current next step:** Clinical JSON/SOAP implementation and LLM benchmark preparation. Z.17 and Z.18 remain pending.
 
 ### 21 December 2026 — Z.12 Granite TurboCTC completed
 
@@ -315,3 +315,65 @@ open-model development shortlist.
 - Speaker attribution and diarization remain separate tasks.
 
 Next action: Z.16 - Clinical terminology and clinical ASR error evaluation.
+
+### 25 December 2026 - Z.16 clinical span evaluation
+
+- Three development consultations selected by
+  reference utterance count; six recordings.
+- 357 reference utterances manually reviewed.
+- 253 clinical spans across 12 categories.
+- 70 human-approved annotation changes.
+- Frozen clinical reference SHA256:
+  72311168522b3145c4fc364514a31b7a6fb61cb4adc82e00e57a41be50323eae.
+- Ten ASR configurations and 2530 span evaluations.
+- Historical scoring regression: 60/60 PASS.
+- Identical subset lexical comparison: 4647 words.
+- CSRA results:
+  - Cohere Transcribe 2: 81.4229% (206/253).
+  - TranscribePsy2: 79.0514% (200/253).
+  - Cohere Nano: 77.0751% (195/253).
+  - Canary-Qwen: 72.7273%.
+  - Qwen3-ASR 1.7B: 71.1462%.
+  - Whisper large-v3: 69.9605%.
+  - Parakeet TDT V2: 66.4032%.
+  - Whisper small.en: 64.0316%.
+  - Granite TurboCTC: 61.2648%.
+  - MedASR: 30.0395%.
+- Category, speaker and consultation analyses completed.
+- Six clinical spans compared across four models.
+- Targeted qualitative review: 24 comparisons.
+- Six classification changes approved.
+- Four exact matches, 18 meaning-preserving lexical
+  errors and two meaning-changing errors.
+- Adjudicated review SHA256:
+  5164543817f74d4b8b0ab69762e684655bceabbd71f7221a1cd4f5ec575fac8b.
+- Original review and quantitative results unchanged.
+- Three charts prepared in PNG and SVG.
+- CSRA is a project-defined exact span metric,
+  not a substitute for semantic clinical correctness,
+  medical-term precision/recall/F1 or hallucination rate.
+- Qualitative examples are targeted and not representative.
+- No independent clinician validation claimed.
+- No reserved evaluation cases used.
+- No additional GPU inference required.
+- Results:
+  results/evaluation/asr_clinical_span_comparison_v1/.
+- Findings:
+  docs/asr_clinical_span_comparison_findings_v1.md.
+- Provisional shortlist: Cohere Transcribe 2,
+  TranscribePsy2 and Cohere Nano.
+- Whisper small.en retained as historical baseline.
+- Final model selection not frozen.
+
+Immediate next working priority:
+
+1. Resume existing clinical JSON/SOAP implementation.
+2. Prepare competitive local/API LLM benchmark.
+3. Extend the existing SOAP review prototype.
+4. Complete bounded Z.17 speaker attribution and
+   eligible ASR API comparison/selection alongside
+   downstream development.
+
+Protect December schedule: no expansion of open-model
+lexical benchmarking or exhaustive clinical annotation
+unless a specific research requirement justifies it.
