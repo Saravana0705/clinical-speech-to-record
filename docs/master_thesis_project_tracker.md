@@ -394,3 +394,75 @@ unless a specific research requirement justifies it.
 - Findings: docs/asr_omi_medical_development_findings_v1.md.
 
 Next action: MedCAT ontology-based medical concept evaluation.
+
+### 26 December 2026 - Deepgram commercial ASR development benchmark completed
+
+- Expanded comparison: 10 open-model configurations and
+  one commercial ASR configuration.
+- Commercial model: Deepgram Nova-3 Medical.
+- Model version: 2026-09-30.28661.
+- European API endpoint used.
+- Model Improvement Program opt-out requested.
+- Development consultations: 12.
+- Role-separated recordings: 24.
+- Audio duration: 12270.18 seconds.
+- Completed transcription recordings: 24/24.
+- Strict technical passes: 23/24.
+- Additional lexical-eligible recording: 1.
+- Original native API responses preserved.
+- Two failed upload attempts preserved.
+- Connection timeout correction implemented.
+- No manual transcript or timestamp corrections.
+
+#### Development benchmarking results
+
+| Metric | Deepgram result | Rank |
+| --- | ---: | ---: |
+| Project-normalized WER | 12.3373% | 5/11 |
+| Project-normalized CER | 7.8175% | 4/11 |
+| Omi WER | 7.8852% | 2/11 |
+| Omi Medical WER | 5.3952% | 1/11 |
+| Omi named-drug error rate | 33.3333% | 1/11 |
+| Omi medication-quantity error rate | 10.00% | Joint 1st |
+
+- Historical Omi model regressions: 10/10 PASS.
+- Historical Omi recording regressions: 240/240 PASS.
+- Combined recording evaluations: 264.
+- Shared scoring profile and frozen reference board verified.
+- Six combined charts generated in PNG and PDF.
+- Corrective visualization V2 regression: PASS.
+- Original lexical evaluation source recovered and verified.
+- Estimated API cost: USD 0.8862.
+- Actual billing reconciliation pending.
+- Timestamp-dependent downstream suitability pending.
+- Provider-side opt-out verification incomplete.
+- No reserved evaluation cases used.
+
+#### Research decision
+
+Retain Deepgram as a commercial comparison candidate.
+Cohere Transcribe 2.0 remains the observed general
+transcription leader, while Deepgram achieves the lowest
+observed Omi medical-word and named-drug error rates.
+
+Differences are descriptive and do not establish
+statistical superiority or clinical reliability.
+
+#### Evidence
+
+- docs/asr_deepgram_development_findings_v1.md
+- docs/asr_api_data_handling_eligibility_v2.md
+- results/asr/deepgram_nova3_medical_eu_dev_v1/
+- results/evaluation/asr_deepgram_development_v1/
+- results/evaluation/asr_omi_medical_comparison_v2/
+
+#### Next actions
+
+- Microsoft Azure commercial ASR development benchmarking,
+  subject to provider-specific eligibility checks.
+- Google Cloud commercial ASR development benchmarking,
+  subject to provider-specific eligibility checks.
+- MedCAT concept evaluation pending UMLS access.
+- Final ASR shortlist and downstream dialogue reconstruction.
+- All 45 reserved evaluation consultations remain untouched.
+
