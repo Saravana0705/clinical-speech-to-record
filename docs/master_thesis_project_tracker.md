@@ -466,3 +466,30 @@ statistical superiority or clinical reliability.
 - Final ASR shortlist and downstream dialogue reconstruction.
 - All 45 reserved evaluation consultations remain untouched.
 
+
+### Azure MAI-Transcribe-2.5 development benchmark
+
+Date: 2026-12-27
+
+- Status: Development inference and evaluation completed.
+- Azure development recording checkpoints: 24/24 PASS.
+- Total audio: 3.4084 hours.
+- Project WER: 9.3214%.
+- Project CER: 6.6225%.
+- Omi WER: 7.2903%.
+- Omi medical WER: 3.8896% (31/797).
+- Omi named-drug error rate: 23.8095% (10/42).
+- Omi medication-quantity error rate: 10% (1/10).
+- Pooled RTF: 0.030686.
+- Estimated API cost: USD 0.3408; actual billing pending.
+- Timestamp structural anomalies: 0.
+- Returned model identity/version: unavailable.
+- Combined lexical comparison: 12 configurations.
+- Combined Omi evaluation: 288 recording evaluations.
+- Historical Omi regressions: 264/264 PASS.
+- Azure currently leads medical WER and named-drug
+  recognition on the development dataset.
+- Final ASR candidate selection remains pending.
+- Reserved evaluation consultations remain untouched.
+- Findings: docs/asr_azure_development_findings_v1.md
+
