@@ -493,3 +493,45 @@ Date: 2026-12-27
 - Reserved evaluation consultations remain untouched.
 - Findings: docs/asr_azure_development_findings_v1.md
 
+
+## 2026-12-27 - Extended Clinical ASR Evaluation
+
+Status: COMPLETE (development-stage evaluation)
+
+Completed:
+
+- Extended clinical span evaluation from 10 to 12 ASR configurations.
+- Preserved the original 253 human-reviewed reference spans.
+- Verified 2530 historical span evaluations.
+- Completed 506 additional commercial span evaluations.
+- Evaluated 3036 clinical span items across all models.
+- Consolidated subset WER and clinical span recognition.
+- Generated three clinical comparison charts in PNG and SVG.
+- Corrected and visually verified all clinical charts.
+- Consolidated full development and clinical subset metrics.
+- Preserved reproducible evaluation and consolidation scripts.
+- Documented research findings and limitations.
+- No additional ASR inference or paid API requests.
+
+Leading development findings:
+
+- Cohere Transcribe 2.0: 81.42% CSRA.
+- TranscribePsy2 0.6B: 79.05% CSRA.
+- Azure MAI-Transcribe-2.5: 78.26% CSRA.
+- Deepgram Nova-3 Medical: 73.91% CSRA.
+- Azure achieved the lowest observed Omi medical WER
+  and named-drug error rate.
+- Different metrics produce different model rankings.
+
+Outstanding:
+
+- Remaining commercial API inclusion/exclusion decisions.
+- Final ASR candidate selection and configuration freezing.
+- UMLS access and MedCAT feasibility assessment.
+- Downstream ASR-to-SOAP/FHIR pipeline evaluation.
+- 45 reserved evaluation consultations remain untouched.
+
+Reference:
+
+docs/asr_clinical_span_extension_findings_v2.md
+
