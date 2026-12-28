@@ -1,0 +1,69 @@
+{
+  "configuration_id": "asr_pipeline_selection_v1",
+  "decision_date": "2026-12-28",
+  "researcher_confirmed": true,
+  "selection_status": "DEVELOPMENT_CANDIDATES_SELECTED",
+  "final_application_pipeline_selected": false,
+  "development_comparison_consultations": 3,
+  "selected_conditions": [
+    {
+      "condition_id": "reference_control",
+      "input": "human_reference_transcript",
+      "purpose": "Evaluate SOAP generation without ASR errors"
+    },
+    {
+      "condition_id": "azure_hybrid",
+      "asr_model": "MAI-Transcribe-2.5",
+      "provider": "Microsoft Azure Speech",
+      "region": "northeurope",
+      "api_version": "2025-10-15",
+      "diarization": "native",
+      "role_identification": "hybrid",
+      "fallback_model": "qwen2.5:3b",
+      "cluster_policy": "retain_two_largest_clusters",
+      "additional_cluster_role": "UNKNOWN",
+      "cluster_policy_developed_post_hoc": true
+    },
+    {
+      "condition_id": "cohere_hybrid",
+      "asr_model": "CohereLabs/cohere-transcribe-2.0",
+      "asr_revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201",
+      "diarization_model": "pyannote/speaker-diarization-community-1",
+      "diarization_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+      "diarization_mode": "exclusive",
+      "known_speaker_count": 2,
+      "alignment": "timestamp_overlap",
+      "role_identification": "hybrid",
+      "fallback_model": "qwen2.5:3b"
+    }
+  ],
+  "historical_baseline": {
+    "model": "Whisper small.en",
+    "role": "historical_baseline",
+    "additional_mixed_audio_inference_planned": false
+  },
+  "downstream_evaluation": {
+    "primary_output": "SOAP",
+    "secondary_output": "FHIR R4",
+    "same_generation_model_across_input_conditions": true,
+    "same_prompt_across_input_conditions": true,
+    "same_schema_across_input_conditions": true,
+    "same_generation_parameters_across_input_conditions": true,
+    "generation_model_selection_finalized": false,
+    "initial_matched_development_consultations": 3
+  },
+  "selection_limitations": [
+    "Mixed-audio results are exploratory development findings.",
+    "Independent generalization is not yet evaluated.",
+    "Temporal agreement uses model-specific evaluable ASR entries.",
+    "Role-constrained WER is not ordinary transcription WER.",
+    "Runtime comparison uses different computing environments.",
+    "Cohere hybrid fallback time is historically estimated.",
+    "Azure experiment-specific API cost is not isolated.",
+    "Downstream SOAP quality has not yet been compared."
+  ],
+  "reserved_cases_used": false,
+  "reserved_cases_authorized_for_external_processing": false,
+  "new_model_inference": false,
+  "new_api_requests": 0
+}
