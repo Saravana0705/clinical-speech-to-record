@@ -148,7 +148,7 @@ def main():
             "Error rate (%) - lower is better"
         )
 
-        ax.legend(loc="lower right")
+        ax.legend(loc="upper right")
 
         ax.grid(axis="x", alpha=0.2)
         ax.set_axisbelow(True)
